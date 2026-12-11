@@ -1,0 +1,44 @@
+<h1>Statistik</h1>
+
+@if (error()) {
+  <p class="error-message" role="alert">{{ error() }}</p>
+}
+
+@if (stats(); as stats) {
+  <section class="card">
+    <h2>De sidste 8 uger</h2>
+    <app-heatmap [days]="stats.heatmap" />
+  </section>
+
+  <section class="numbers" aria-label="Nøgletal">
+    <div class="card number">
+      <span class="value">🔥 {{ stats.bestStreak }}</span>
+      <span class="muted small">Bedste streak</span>
+    </div>
+    <div class="card number">
+      <span class="value">{{ formatNumber(stats.totalXp) }}</span>
+      <span class="muted small">XP i alt</span>
+    </div>
+    <div class="card number">
+      <span class="value">{{ formatNumber(stats.totalCheckins) }}</span>
+      <span class="muted small">Afkrydsninger i alt</span>
+    </div>
+    <div class="card number">
+      @if (stats.mostCompletedHabit; as most) {
+        <span class="value most">{{ most.emoji ?? '⭐' }} {{ most.name }}</span>
+        <span class="muted small">Mest gennemførte vane ({{ most.count }} gange)</span>
+      } @else {
+        <span class="value">–</span>
+        <span class="muted small">Mest gennemførte vane</span>
+      }
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>
+      Badges
+      <span class="muted small">({{ earnedCount(stats) }} af {{ stats.badges.length }})</span>
+    </h2>
+    <app-badge-grid [badges]="stats.badges" />
+  </section>
+}

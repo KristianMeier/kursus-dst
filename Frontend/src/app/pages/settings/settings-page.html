@@ -1,0 +1,82 @@
+<h1>Indstillinger</h1>
+
+<div aria-live="polite">
+  @if (message()) {
+    <p class="card success">{{ message() }}</p>
+  }
+  @if (error()) {
+    <p class="error-message" role="alert">{{ error() }}</p>
+  }
+</div>
+
+<section class="card">
+  <h2>Beta-features</h2>
+  <p class="muted small">
+    Nye funktioner, der stadig er under udvikling. De er slået fra som standard.
+  </p>
+  <label class="switch-row">
+    <span>
+      <strong>Kalorietæller</strong>
+      <span class="muted small"
+        >Skriv dine måltider ind manuelt. Ingen AI, ingen fødevaredatabase.</span
+      >
+    </span>
+    <input
+      type="checkbox"
+      role="switch"
+      aria-label="Kalorietæller"
+      class="switch"
+      [checked]="settings().betaCalories"
+      (change)="setBetaCalories(inputChecked($event))"
+    />
+  </label>
+</section>
+
+<section class="card">
+  <h2>Demo-data</h2>
+  <p class="muted small">
+    Fire vaner og tre ugers afkrydsninger, så alle sider har noget at vise. Erstatter alle data.
+  </p>
+  <button type="button" class="btn btn-primary" [disabled]="busy()" (click)="loadDemoData()">
+    Indlæs demo-data
+  </button>
+</section>
+
+<section class="card">
+  <h2>Eksportér data</h2>
+  <p class="muted small">Hent alle dine data som en JSON-fil.</p>
+  <a class="btn" [href]="exportUrl" download>Eksportér data</a>
+</section>
+
+<section class="card danger-zone">
+  <h2>Nulstil alt</h2>
+  <form (submit)="resetAll($event)">
+    <label for="reset-confirm" class="small">
+      Sletter alle vaner, afkrydsninger og indstillinger. Skriv <strong>NULSTIL</strong> for at
+      bekræfte.
+    </label>
+    <div class="reset-row">
+      <input
+        id="reset-confirm"
+        type="text"
+        autocomplete="off"
+        [value]="resetText()"
+        (input)="resetText.set(inputValue($event))"
+      />
+      <button type="submit" class="btn" [disabled]="resetText() !== 'NULSTIL' || busy()">
+        Nulstil alt
+      </button>
+    </div>
+  </form>
+</section>
+
+<p class="muted small status">
+  @switch (backendOk()) {
+    @case (true) {
+      Backend svarer ✓
+    }
+    @case (false) {
+      Backend svarer ikke ✗
+    }
+  }
+</p>

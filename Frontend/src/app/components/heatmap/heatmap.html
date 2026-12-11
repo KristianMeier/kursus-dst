@@ -1,0 +1,23 @@
+<div class="heatmap">
+  <div class="labels" aria-hidden="true">
+    @for (name of weekdayNames; track name) {
+      <span>{{ name }}</span>
+    }
+  </div>
+  <ul class="grid" aria-label="Gennemførte vaner de sidste 8 uger">
+    @for (day of days(); track day.date) {
+      <li class="cell {{ levelClass(day) }}" [attr.title]="describe(day)">
+        <span class="visually-hidden">{{ describe(day) }}</span>
+      </li>
+    }
+  </ul>
+</div>
+
+<div class="legend" aria-hidden="true">
+  <span>Mindre</span>
+  <span class="cell level-0"></span>
+  <span class="cell level-1"></span>
+  <span class="cell level-2"></span>
+  <span class="cell level-3"></span>
+  <span>Alle</span>
+</div>

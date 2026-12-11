@@ -1,0 +1,92 @@
+<header class="page-header">
+  <h1>{{ heading() }}</h1>
+  <div class="day-switch" role="group" aria-label="Vælg dag">
+    <button
+      type="button"
+      class="btn"
+      [class.selected]="!isToday()"
+      [attr.aria-pressed]="!isToday()"
+      (click)="showDay(yesterday)"
+    >
+      I går
+    </button>
+    <button
+      type="button"
+      class="btn"
+      [class.selected]="isToday()"
+      [attr.aria-pressed]="isToday()"
+      (click)="showDay(today)"
+    >
+      I dag
+    </button>
+  </div>
+</header>
+
+@if (error()) {
+  <p class="error-message" role="alert">{{ error() }}</p>
+}
+
+@if (game(); as game) {
+  <app-game-panel [game]="game" />
+}
+
+<div aria-live="polite">
+  @for (badge of newBadges(); track badge.id) {
+    <div class="card new-badge">
+      <span class="badge-emoji" aria-hidden="true">{{ badge.emoji }}</span>
+      <div>
+        <strong>Nyt badge: {{ badge.name }}</strong>
+        <p class="muted small">{{ badge.description }}</p>
+      </div>
+      <button type="button" class="btn btn-ghost" aria-label="Luk" (click)="newBadges.set([])">
+        ✕
+      </button>
+    </div>
+  }
+
+  @if (allDone()) {
+    <div class="card celebration">
+      <span aria-hidden="true">🎉</span>
+      {{ isToday() ? 'Alle dagens vaner er klaret!' : 'Alle gårsdagens vaner er klaret!' }}
+      <strong>+15 XP</strong>
+    </div>
+  }
+</div>
+
+@if (loaded()) {
+  @if (totalHabits() === 0) {
+    <div class="card empty">
+      <p class="empty-emoji" aria-hidden="true">🌱</p>
+      <p>Du har ingen vaner endnu</p>
+      <a routerLink="/vaner" [queryParams]="{ ny: 1 }" class="btn btn-primary">
+        Opret din første vane
+      </a>
+    </div>
+  } @else if (habits().length === 0) {
+    <div class="card empty">
+      <p>Ingen vaner er planlagt {{ isToday() ? 'i dag' : 'i går' }}. Nyd fridagen! ☀️</p>
+    </div>
+  } @else {
+    <ul class="habit-list">
+      @for (habit of habits(); track habit.id) {
+        <li>
+          <button
+            type="button"
+            class="habit"
+            [class.done]="habit.done"
+            [attr.aria-pressed]="habit.done"
+            (click)="toggle(habit)"
+          >
+            <span class="emoji" aria-hidden="true">{{ habit.emoji ?? '⭐' }}</span>
+            <span class="name">{{ habit.name }}</span>
+            <span class="check" aria-hidden="true">{{ habit.done ? '✓' : '' }}</span>
+          </button>
+        </li>
+      }
+    </ul>
+  }
+}
+
+<p class="manage">
+  <a routerLink="/vaner">✏️ Redigér mine vaner</a>
+</p>

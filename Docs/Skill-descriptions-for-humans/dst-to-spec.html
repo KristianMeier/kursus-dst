@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="da">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>/dst-to-spec – skill forklaret</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main>
+      <p class="eyebrow">Skill 3 af 5</p>
+      <h1><code>/dst-to-spec</code></h1>
+      <p class="lead">Gemmer den aftalte plan som en spec, så de næste chats kan bygge på en fil i stedet for på chatten.</p>
+
+      <ol class="flow" aria-label="Arbejdsgangen">
+        <li>/dst-start-task</li>
+        <li>/dst-grill-me</li>
+        <li class="current" aria-current="step">/dst-to-spec</li>
+        <li>/dst-to-tests</li>
+        <li>/dst-implement</li>
+      </ol>
+
+      <h2>Kort fortalt</h2>
+      <table class="facts">
+        <tr><th>Startes af</th><td><code>/dst-start-task</code>, når du har bekræftet planen – eller dig: <code>/dst-to-spec</code></td></tr>
+        <tr><th>Chat</th><td>A – samme chat som <code>/dst-grill-me</code>, så den kan se hele samtalen</td></tr>
+        <tr><th>Skal bruge</th><td>En plan, I er blevet enige om</td></tr>
+        <tr><th>Efterlader</th><td><code>.scratch/&lt;slug&gt;/spec.md</code>, fx <code>.scratch/early-bird-badge/spec.md</code>. Mappen er ikke en del af appen.</td></tr>
+      </table>
+
+      <h2>Sådan gør den</h2>
+      <ol>
+        <li><strong>Stiller ingen nye spørgsmål.</strong> Den samler kun det, I allerede har talt om.</li>
+        <li><strong>Læser koden</strong>, hvis den ikke har gjort det, og følger <code>Docs/Input/SPEC.md</code>.</li>
+        <li><strong>Foreslår, hvor der skal testes</strong> – helst på steder, der findes i forvejen, og så få steder som muligt. Den tjekker forslaget med dig.</li>
+        <li><strong>Skriver specen</strong> med overskrifterne:
+          <ul>
+            <li>Problem og løsning – set fra brugerens side</li>
+            <li>User stories – en lang, nummereret liste: “Som … vil jeg …, så …”</li>
+            <li>Beslutninger om implementeringen – uden filstier og kode, de bliver hurtigt forældede</li>
+            <li>Beslutninger om test – hvad der testes, og hvilke eksisterende tests der er forbillede</li>
+            <li>Uden for scope og andre noter</li>
+          </ul>
+        </li>
+        <li><strong>Kopierer opgaven ind ordret</strong> – titel, beskrivelse og acceptkriterier – øverst i specen. Opgaven fandtes kun i chatten, og testene skrives ud fra netop de linjer.</li>
+        <li><strong>Fortæller dig stien</strong> og næste trin: <code>/dst-implement &lt;sti&gt;</code> i en ny chat.</li>
+      </ol>
+
+      <div class="stop">
+        <strong>Det gør den ikke</strong>
+        <ul>
+          <li>Interviewer dig – det har <code>/dst-grill-me</code> gjort.</li>
+          <li>Omformulerer acceptkriterierne.</li>
+        </ul>
+      </div>
+
+      <footer>
+        Kilde: <code>.agents/skills/dst-to-spec/SKILL.md</code> · Bygger på Matt Pococks <em>to-spec</em>
+      </footer>
+    </main>
+    <nav class="pager" aria-label="Skills">
+      <a href="dst-grill-me.html">← /dst-grill-me</a>
+      <a href="dst-to-tests.html">/dst-to-tests →</a>
+    </nav>
+  </body>
+</html>

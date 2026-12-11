@@ -1,0 +1,1432 @@
+<!doctype html>
+<html lang="da">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Manuskript – Github Copilot - Brug af skills - Del 1</title>
+    <style>
+      :root {
+        --bg: #f4f7f4;
+        --card: #ffffff;
+        --text: #1d2a22;
+        --muted: #55665c;
+        --border: #d9e3dc;
+        --accent: #2a7a4b;
+        --accent-dark: #1f5e39;
+        --accent-soft: #e2f1e7;
+        --code-bg: #f0f3f1;
+        --radius: 14px;
+        --font: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+        --mono: ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', Menlo, monospace;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font: 17px/1.6 var(--font);
+      }
+
+      a {
+        color: var(--accent-dark);
+      }
+
+      :focus-visible {
+        outline: 3px solid var(--accent);
+        outline-offset: 2px;
+      }
+
+      .layout {
+        display: grid;
+        grid-template-columns: 240px minmax(0, 1fr);
+        gap: 2.5rem;
+        max-width: 1180px;
+        margin: 0 auto;
+        padding: 2rem 1.5rem 4rem;
+      }
+
+      /* Table of contents */
+      nav.toc {
+        position: sticky;
+        top: 1.5rem;
+        align-self: start;
+        font-size: 0.95rem;
+      }
+
+      nav.toc p {
+        margin: 0 0 0.5rem;
+        font-weight: 700;
+        color: var(--muted);
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        font-size: 0.75rem;
+      }
+
+      nav.toc ol {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        counter-reset: toc;
+      }
+
+      nav.toc li {
+        counter-increment: toc;
+      }
+
+      nav.toc a {
+        display: block;
+        padding: 0.35rem 0.6rem;
+        border-radius: 8px;
+        color: var(--text);
+        text-decoration: none;
+      }
+
+      nav.toc a::before {
+        content: counter(toc) '. ';
+        color: var(--muted);
+      }
+
+      nav.toc a:hover {
+        background: var(--accent-soft);
+      }
+
+      header.hero {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 2rem 2rem 1.75rem;
+        margin-bottom: 2rem;
+      }
+
+      .eyebrow {
+        margin: 0;
+        color: var(--accent-dark);
+        font-weight: 700;
+        font-size: 0.9rem;
+      }
+
+      h1 {
+        font-size: 2.2rem;
+        line-height: 1.15;
+        margin: 0.25rem 0 0.75rem;
+      }
+
+      h2 {
+        font-size: 1.55rem;
+        line-height: 1.25;
+        margin: 0 0 0.75rem;
+      }
+
+      h3 {
+        font-size: 1.1rem;
+        margin: 1.5rem 0 0.5rem;
+      }
+
+      .lead {
+        font-size: 1.15rem;
+        color: var(--muted);
+        margin: 0;
+        max-width: 60ch;
+      }
+
+      .facts {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        margin: 1.25rem 0 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .facts li {
+        background: var(--accent-soft);
+        color: var(--accent-dark);
+        border-radius: 999px;
+        padding: 0.2rem 0.8rem;
+        font-size: 0.9rem;
+        font-weight: 600;
+      }
+
+      section {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 1.75rem 2rem;
+        margin-bottom: 1.5rem;
+        scroll-margin-top: 1rem;
+      }
+
+      section > p,
+      section li {
+        max-width: 72ch;
+      }
+
+      code {
+        font-family: var(--mono);
+        font-size: 0.88em;
+        background: var(--code-bg);
+        padding: 0.1em 0.35em;
+        border-radius: 5px;
+      }
+
+      pre {
+        font-family: var(--mono);
+        font-size: 0.88rem;
+        line-height: 1.55;
+        background: #1f2a24;
+        color: #e8efe9;
+        padding: 1rem 1.25rem;
+        border-radius: 10px;
+        overflow-x: auto;
+      }
+
+      pre code {
+        background: none;
+        padding: 0;
+        color: inherit;
+      }
+
+      pre .comment {
+        color: #8fb39c;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.95rem;
+        margin: 0.5rem 0 1rem;
+      }
+
+      th,
+      td {
+        text-align: left;
+        padding: 0.55rem 0.75rem;
+        border-bottom: 1px solid var(--border);
+        vertical-align: top;
+      }
+
+      th {
+        background: var(--code-bg);
+        font-weight: 700;
+      }
+
+      .table-wrap {
+        overflow-x: auto;
+      }
+
+      .callout {
+        border-left: 4px solid var(--accent);
+        background: var(--accent-soft);
+        padding: 0.85rem 1.1rem;
+        border-radius: 0 10px 10px 0;
+        margin: 1rem 0;
+      }
+
+      .callout p {
+        margin: 0;
+      }
+
+      .tree {
+        font-family: var(--mono);
+        font-size: 0.88rem;
+        line-height: 1.7;
+        background: var(--code-bg);
+        border-radius: 10px;
+        padding: 1rem 1.25rem;
+        overflow-x: auto;
+        white-space: pre;
+      }
+
+      .tree .note {
+        color: var(--muted);
+      }
+
+      .tree .key {
+        color: var(--accent-dark);
+        font-weight: 700;
+      }
+
+      .diagram {
+        width: 100%;
+        height: auto;
+        display: block;
+        margin: 1rem 0;
+      }
+
+      .diagram .box {
+        fill: #fff;
+        stroke: var(--border);
+        stroke-width: 1.5;
+      }
+
+      .diagram .box.accent {
+        fill: var(--accent-soft);
+        stroke: var(--accent);
+      }
+
+      .diagram text {
+        font-family: var(--font);
+        fill: var(--text);
+      }
+
+      .diagram .title {
+        font-size: 15px;
+        font-weight: 700;
+      }
+
+      .diagram .sub {
+        font-size: 12.5px;
+        fill: var(--muted);
+      }
+
+      .diagram .arrow {
+        stroke: var(--muted);
+        stroke-width: 1.8;
+        fill: none;
+        marker-end: url(#arrowhead);
+      }
+
+      .diagram .label {
+        font-size: 12px;
+        fill: var(--accent-dark);
+        font-weight: 600;
+      }
+
+      .steps {
+        counter-reset: step;
+        list-style: none;
+        padding: 0;
+      }
+
+      .steps > li {
+        counter-increment: step;
+        position: relative;
+        padding-left: 2.6rem;
+        margin-bottom: 1rem;
+      }
+
+      .steps > li::before {
+        content: counter(step);
+        position: absolute;
+        left: 0;
+        top: 0.05rem;
+        width: 1.8rem;
+        height: 1.8rem;
+        border-radius: 50%;
+        background: var(--accent);
+        color: #fff;
+        font-weight: 700;
+        display: grid;
+        place-items: center;
+        font-size: 0.9rem;
+      }
+
+      /* Exercises */
+      .exercise {
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 1.1rem 1.25rem;
+        margin-bottom: 1rem;
+      }
+
+      .exercise h3 {
+        margin: 0 0 0.25rem;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        gap: 0.5rem;
+      }
+
+      .level {
+        font-size: 0.75rem;
+        font-weight: 700;
+        border-radius: 999px;
+        padding: 0.1rem 0.6rem;
+        background: var(--code-bg);
+        color: var(--muted);
+      }
+
+      .level.easy {
+        background: #e2f1e7;
+        color: #1f5e39;
+      }
+
+      .level.medium {
+        background: #fdf1d8;
+        color: #7a5300;
+      }
+
+      .level.hard {
+        background: #f6e1de;
+        color: #8a2c1f;
+      }
+
+      .exercise .files {
+        font-size: 0.9rem;
+        color: var(--muted);
+        margin: 0.25rem 0 0.5rem;
+      }
+
+      details {
+        margin-top: 0.6rem;
+        border-top: 1px dashed var(--border);
+        padding-top: 0.6rem;
+      }
+
+      summary {
+        cursor: pointer;
+        font-weight: 600;
+        color: var(--accent-dark);
+      }
+
+      .prompt {
+        font-family: var(--mono);
+        font-size: 0.88rem;
+        background: var(--code-bg);
+        border-radius: 8px;
+        padding: 0.6rem 0.8rem;
+        margin: 0.5rem 0;
+        white-space: pre-wrap;
+      }
+
+      .grid-2 {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 1rem;
+      }
+
+      .tip {
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 1rem 1.1rem;
+      }
+
+      .tip h3 {
+        margin-top: 0;
+      }
+
+      .tip p {
+        margin: 0.25rem 0 0;
+      }
+
+      kbd {
+        font-family: var(--mono);
+        font-size: 0.82em;
+        border: 1px solid var(--border);
+        border-bottom-width: 2px;
+        border-radius: 5px;
+        padding: 0.05em 0.4em;
+        background: #fff;
+      }
+
+      footer {
+        color: var(--muted);
+        font-size: 0.9rem;
+        text-align: center;
+        margin-top: 2rem;
+      }
+
+      @media (max-width: 860px) {
+        .layout {
+          grid-template-columns: 1fr;
+        }
+
+        nav.toc {
+          position: static;
+          background: var(--card);
+          border: 1px solid var(--border);
+          border-radius: var(--radius);
+          padding: 1rem;
+        }
+
+        section,
+        header.hero {
+          padding: 1.25rem;
+        }
+
+        h1 {
+          font-size: 1.75rem;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+      }
+
+      nav.toc p.toc-more {
+        margin-top: 1rem;
+        padding-top: 0.75rem;
+        border-top: 1px solid var(--border);
+        font-size: 0.95rem;
+        text-transform: none;
+        letter-spacing: normal;
+      }
+
+      nav.toc .toc-more a::before {
+        content: none;
+      }
+
+      .more {
+        margin-top: 1.25rem;
+        color: var(--muted);
+      }
+
+      /* Print and PDF: A4, no menu, no card frames, light code blocks, everything unfolded. */
+      @page {
+        size: A4;
+        margin: 16mm 15mm 18mm;
+      }
+
+      @media print {
+        html {
+          scroll-behavior: auto;
+        }
+
+        body {
+          background: #fff;
+          color: #000;
+          font-size: 10.5pt;
+          line-height: 1.45;
+        }
+
+        nav.toc,
+        summary::marker {
+          display: none;
+        }
+
+        .layout {
+          display: block;
+          max-width: none;
+          padding: 0;
+        }
+
+        header.hero,
+        section {
+          border: 0;
+          border-radius: 0;
+          padding: 0;
+          margin: 0 0 1.5rem;
+          background: none;
+        }
+
+        section {
+          break-inside: auto;
+        }
+
+        /* Each numbered chapter starts on a new page, except the first. */
+        section + section {
+          break-before: page;
+        }
+
+        h1,
+        h2,
+        h3,
+        summary {
+          break-after: avoid;
+        }
+
+        p,
+        li {
+          orphans: 3;
+          widows: 3;
+        }
+
+        table,
+        tr,
+        pre,
+        .tree,
+        .diagram,
+        .tip,
+        .callout,
+        .exercise,
+        .prompt {
+          break-inside: avoid;
+        }
+
+        .table-wrap,
+        .tree,
+        pre {
+          overflow: visible;
+        }
+
+        pre {
+          background: #f4f4f4;
+          color: #000;
+          border: 1px solid #ccc;
+          white-space: pre-wrap;
+        }
+
+        pre .comment {
+          color: #555;
+        }
+
+        .tree {
+          white-space: pre-wrap;
+          border: 1px solid #ccc;
+        }
+
+        th {
+          background: #eee;
+        }
+
+        th,
+        td {
+          border-bottom-color: #bbb;
+        }
+
+        .tip,
+        .exercise,
+        .callout {
+          border-color: #bbb;
+          background: none;
+        }
+
+        .facts li {
+          border: 1px solid #bbb;
+          background: none;
+        }
+
+        details {
+          border-top: 0;
+          padding-top: 0;
+        }
+
+        summary {
+          color: #000;
+        }
+
+        /* Show where external links go, since nobody can click on paper. */
+        a[href^='http']::after {
+          content: ' (' attr(href) ')';
+          font-size: 0.85em;
+          color: #444;
+          word-break: break-all;
+        }
+
+        footer {
+          margin-top: 1rem;
+        }
+      }
+
+      /* Manuscript: plain text is read aloud, .cue is what the presenter does, .screen is shown, not read. */
+      .legend {
+        display: grid;
+        gap: 0.5rem;
+        margin: 1.25rem 0 0;
+        padding: 0;
+        list-style: none;
+        font-size: 0.95rem;
+        max-width: 60ch;
+      }
+
+      .legend .cue,
+      .legend .screen {
+        margin: 0;
+      }
+
+      .time {
+        font-size: 0.8rem;
+        font-weight: 700;
+        color: var(--muted);
+        background: var(--code-bg);
+        border-radius: 999px;
+        padding: 0.15rem 0.65rem;
+        margin-left: 0.5rem;
+        vertical-align: middle;
+        white-space: nowrap;
+      }
+
+      .schedule {
+        max-width: 34rem;
+        margin-top: 1.25rem;
+      }
+
+      .schedule td:nth-child(2),
+      .schedule td:nth-child(3) {
+        white-space: nowrap;
+      }
+
+      .cue {
+        border-left: 4px solid #aab6ae;
+        background: #f1f3f1;
+        color: #3f4d44;
+        font-size: 0.93rem;
+        padding: 0.6rem 1rem;
+        border-radius: 0 10px 10px 0;
+        margin: 1rem 0;
+        max-width: 72ch;
+      }
+
+      .cue::before {
+        content: 'Gør';
+        display: block;
+        font-weight: 700;
+        font-size: 0.72rem;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--muted);
+        margin-bottom: 0.15rem;
+      }
+
+      .cue.if::before {
+        content: 'Hvis';
+      }
+
+      .cue p,
+      .cue ul,
+      .cue ol {
+        margin: 0.25rem 0 0;
+      }
+
+      .cue .prompt {
+        background: #fff;
+        margin: 0.4rem 0 0.2rem;
+      }
+
+      .screen {
+        border: 2px dashed var(--border);
+        border-radius: 12px;
+        padding: 0.8rem 1.1rem;
+        margin: 1rem 0;
+      }
+
+      .screen::before {
+        content: 'På skærmen – læs ikke op';
+        display: block;
+        font-weight: 700;
+        font-size: 0.72rem;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--muted);
+        margin-bottom: 0.4rem;
+      }
+
+      .screen > :last-child {
+        margin-bottom: 0;
+      }
+
+      .screen td code {
+        white-space: nowrap;
+      }
+
+      .todo {
+        border-left: 4px solid #c98a00;
+        background: #fdf1d8;
+        padding: 0.85rem 1.1rem;
+        border-radius: 0 10px 10px 0;
+        margin: 1rem 0;
+      }
+
+      .todo p {
+        margin: 0;
+      }
+
+      @media print {
+        .cue,
+        .screen,
+        .todo {
+          break-inside: avoid;
+          background: none;
+        }
+
+        .cue {
+          border-left-color: #888;
+        }
+      }
+    </style>
+    <script>
+      // Print every hint and prompt: open all <details> while printing, then restore them.
+      addEventListener('beforeprint', () => {
+        for (const d of document.querySelectorAll('details:not([open])')) {
+          d.dataset.printOpened = '';
+          d.open = true;
+        }
+      });
+      addEventListener('afterprint', () => {
+        for (const d of document.querySelectorAll('details[data-print-opened]')) {
+          delete d.dataset.printOpened;
+          d.open = false;
+        }
+      });
+    </script>
+  </head>
+  <body>
+    <div class="layout">
+      <nav class="toc" aria-label="Indhold">
+        <p>Indhold</p>
+        <ol>
+          <li><a href="#velkomst">Velkomst</a></li>
+          <li><a href="#appen">Appen</a></li>
+          <li><a href="#demo-uden">Demo: uden skills</a></li>
+          <li><a href="#arkitektur">Arkitektur</a></li>
+          <li><a href="#vscode">Indstil Copilot i VS Code</a></li>
+          <li><a href="#retningslinjer">AI-retningslinjer for agenter</a></li>
+          <li><a href="#arbejdsgang">Arbejdsgangen med skills</a></li>
+          <li><a href="#demo">Demo: med skills</a></li>
+          <li><a href="#opgaver">Opgaver</a></li>
+          <li><a href="#afslutning">Afslutning og Del 2</a></li>
+          <li><a href="#fejlfinding">Fejlfinding</a></li>
+        </ol>
+        <p class="toc-more"><a href="dokumentation.html">Dokumentation →</a></p>
+      </nav>
+      <main>
+        <header class="hero">
+          <p class="eyebrow">Manuskript · Github Copilot - Brug af skills - Del 1 (1,5 time)</p>
+          <h1>Vanerejsen 🦊</h1>
+          <p class="lead">
+            Manuskript til underviseren. Afsnit 1 til 9 kan læses op, som de står. Deltagerne har
+            installeret appen på forhånd – mailen, du sender dem, står i
+            <code>Docs/Inden-kurset.md</code>.
+          </p>
+          <div class="todo">
+            <p>
+              <strong>Før kurset:</strong> Kør opgave 3 hele vejen igennem i en ekstra kopi af
+              kursusmappen – med <code>/dst-start-task</code> og <code>/dst-implement</code>, som
+              deltagerne skal. Du viser resultatet i afsnit 8. Notér, om testen for AC2 fejlede
+              undervejs. Klik <strong>Keep</strong> ved testfilerne, men lad kodeændringerne stå uden
+              Keep eller Undo, så du kan vise diffen.
+            </p>
+          </div>
+          <ul class="legend">
+            <li>Almindelig tekst: læs op.</li>
+            <li class="cue">Det, du gør, mens du taler.</li>
+            <li class="screen">Det, du viser på skærmen.</li>
+          </ul>
+          <div class="table-wrap schedule">
+            <table>
+              <thead>
+                <tr><th>Afsnit</th><th>Tid</th><th>Starter</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>1. Velkomst</td><td>3 min</td><td>0:00</td></tr>
+                <tr><td>2. Appen</td><td>3 min</td><td>0:03</td></tr>
+                <tr><td>3. Demo: uden skills</td><td>5 min</td><td>0:06</td></tr>
+                <tr><td>4. Arkitektur</td><td>3 min</td><td>0:11</td></tr>
+                <tr><td>5. Indstil Copilot i VS Code</td><td>7 min</td><td>0:14</td></tr>
+                <tr><td>6. AI-retningslinjer for agenter</td><td>5 min</td><td>0:21</td></tr>
+                <tr><td>7. Arbejdsgangen med skills</td><td>6 min</td><td>0:26</td></tr>
+                <tr><td>8. Demo: med skills</td><td>10 min</td><td>0:32</td></tr>
+                <tr><td>9. Opgaver</td><td>40 min</td><td>0:42</td></tr>
+                <tr><td>10. Afslutning og Del 2</td><td>5 min</td><td>1:22</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </header>
+
+        <section id="velkomst">
+          <h2>1. Velkomst <span class="time">3 min</span></h2>
+          <div class="cue">
+            <p>
+              Inden du starter: appen kører på din skærm (<em>Tasks: Run Task → Start alt</em>),
+              Copilot Chat er åben med mode Interactive og Assisted permissions, og
+              <code>Opgaver.md</code> og <code>AGENTS.md</code> er åbne i hver sin fane. Brug din egen
+              kopi af kursusmappen – demoerne ændrer filer. Kopien, hvor du har kørt opgave 3
+              igennem, er åben i et andet VS Code-vindue.
+            </p>
+          </div>
+          <p>
+            Velkommen til Github Copilot – Brug af skills, Del 1. Vi har halvanden time sammen, og det
+            meste af den skal I selv bruge på at arbejde med Copilot.
+          </p>
+          <p>
+            De fleste af os bruger AI på samme måde i dag. Vi beskriver, hvad vi vil have, i ChatGPT
+            eller Copilot, får et forslag til kode og kopierer det ind. Det virker fint til små ting.
+            Men ved lidt større opgaver ender vi tit med kode, der gør næsten det rigtige – fordi
+            ingen spurgte, hvad det rigtige egentlig var.
+          </p>
+          <p>
+            I dag skal vi se på skills. En skill er en opskrift, som Copilot følger trin for trin. I
+            stedet for at gå direkte til koden spørger Copilot først ind til opgaven, så skriver den
+            tests ud fra opgaven, og først derefter skriver den koden.
+          </p>
+          <p>
+            Målet er, at I i dag selv bygger en lille feature fra idé til færdig kode med tests – og
+            at I ser, hvad hver skill bidrager med undervejs.
+          </p>
+          <div class="cue">
+            <p>
+              Spørg: “Har alle fået appen til at køre hjemmefra?” Notér, hvem der mangler, og hjælp
+              dem, når opgaverne starter – se <a href="#fejlfinding">Fejlfinding</a>.
+            </p>
+          </div>
+          <p>
+            Planen er sådan her: Først et par minutter om appen, vi øver os på. Så viser jeg jer,
+            hvordan det går, når vi bruger Copilot, som vi plejer. Derefter stiller vi Copilot rigtigt
+            ind, vi ser på reglerne for agenter, og jeg gennemgår arbejdsgangen med skills. Så tager
+            jeg den samme opgave igen – med skills. Resten af tiden løser I selv en opgave.
+          </p>
+        </section>
+
+        <section id="appen">
+          <h2>2. Appen <span class="time">3 min</span></h2>
+          <div class="cue">
+            <p>Vis appen på <code>http://localhost:4200</code>. Klik dig gennem siderne, mens du taler.</p>
+          </div>
+          <p>
+            Vores øvebane hedder Vanerejsen. Det er en lille vane-app med spil-elementer. Den kører
+            kun på jeres egen computer. Der er intet login, ingen cloud og ingen AI i selve appen.
+          </p>
+          <div class="cue"><p>Klik på <strong>I dag</strong>.</p></div>
+          <p>
+            Her på I dag ser I dagens vaner. Man kan have op til otte, fx “Gå en tur”. Når man krydser
+            en vane af, får man XP. Spil-panelet viser ens niveau og ens streak – altså hvor mange
+            dage i træk man har klaret mindst én vane. Man optjener også fryse-dage, som redder
+            streaken en dag, hvor man glemmer det.
+          </p>
+          <div class="cue"><p>Klik på <strong>Rejsen</strong>.</p></div>
+          <p>
+            Rejsen er en sti med 66 etaper. Ræven går én etape frem for hver dag, man har krydset
+            mindst én vane af.
+          </p>
+          <div class="cue"><p>Klik på <strong>Statistik</strong>.</p></div>
+          <p>
+            Statistik viser et heatmap over de sidste otte uger, nogle nøgletal og de otte badges, man
+            kan optjene. Det er heatmappet her, opgave 1 handler om.
+          </p>
+          <div class="cue"><p>Klik på <strong>Indstillinger</strong>.</p></div>
+          <p>
+            Under Indstillinger kan man fylde demo-data i, eksportere og nulstille. Der er også en
+            beta-feature, en kalorietæller, men den bruger vi ikke i dag.
+          </p>
+        </section>
+
+        <section id="demo-uden">
+          <h2>3. Demo: uden skills <span class="time">5 min</span></h2>
+          <div class="cue">
+            <p>
+              Har du ikke brugt appen i et par dage, så kør <code>npm.cmd run seed</code> i
+              <code>Backend</code> inden kurset, så der er en streak at se på.
+            </p>
+          </div>
+          <p>
+            Før jeg forklarer noget som helst om skills, vil jeg vise jer, hvordan vi plejer at gøre.
+            Opgaven er: Vis “Ny rekord” på I dag, når ens streak er den længste nogensinde. Det lyder
+            som en enkelt linje kode.
+          </p>
+          <div class="cue">
+            <p>Ny chat. Skriv, og lad Copilot arbejde:</p>
+            <div class="prompt">Vis "Ny rekord! 🏆" i spil-panelet på I dag, når min streak er den længste nogensinde.</div>
+          </div>
+          <p>
+            Sådan gør de fleste af os i dag – i ChatGPT eller her. Vi beskriver ønsket og får kode
+            tilbage.
+          </p>
+          <div class="cue">
+            <p>
+              Når den er færdig, viser chatten de ændrede filer. Klik på den fil, hvor den afgør, om
+              det er en rekord, så diffen åbner.
+            </p>
+          </div>
+          <p>
+            Og her er en ting, I skal bruge hele dagen. Vi bruger ikke git i dag. Copilot ændrer
+            filerne direkte i mappen. Når den er færdig, viser chatten de filer, den har ændret.
+            Klikker I på en fil, ser I præcis, hvad der er ændret – rødt er fjernet, grønt er
+            tilføjet. Ved hver ændring kan I vælge <em>Keep</em> og beholde den, eller
+            <em>Undo</em> og fortryde den.
+          </p>
+          <p>Lad os se, hvordan den afgør, om det er en rekord.</p>
+          <div class="cue if">
+            <p>… den sammenligner <code>streak</code> med <code>bestStreak</code> (med <code>===</code> eller <code>&gt;=</code>):</p>
+          </div>
+          <p>
+            Her sammenligner den den nuværende streak med den bedste streak. Problemet er, at den
+            bedste streak allerede tæller den nuværende med. Så betingelsen er sand hele tiden – også
+            når man bare tangerer sin gamle rekord, og også på dag ét, hvor ens streak er én dag. Man
+            får “Ny rekord” hver eneste dag.
+          </p>
+          <div class="cue if"><p>… den har fået det rigtigt:</p></div>
+          <p>
+            Den fik det faktisk rigtigt i dag. Men læg mærke til, hvad der ikke skete: Den stillede
+            ikke et eneste spørgsmål. Er det en rekord, hvis man tangerer den gamle? Tæller en streak
+            på én dag? Det besluttede den selv, uden at spørge os.
+          </p>
+          <div class="cue">
+            <p>Klik <strong>Undo</strong> ved de ændrede filer i chatten.</p>
+          </div>
+          <p>Den her fortryder jeg. Vi tager den samme opgave igen om lidt – med skills.</p>
+        </section>
+
+        <section id="arkitektur">
+          <h2>4. Arkitektur <span class="time">3 min</span></h2>
+          <div class="screen">
+            <svg
+              class="diagram"
+              viewBox="0 0 860 250"
+              role="img"
+              aria-label="Browser til Angular på port 4200, videre via proxy til Express på port 3000, som bruger regelmotoren og SQLite-filen app.db"
+            >
+              <defs>
+                <marker id="arrowhead" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                  <path d="M 0 0 L 10 5 L 0 10 z" fill="#55665c" />
+                </marker>
+              </defs>
+
+              <rect class="box" x="10" y="80" width="150" height="80" rx="12" />
+              <text class="title" x="85" y="115" text-anchor="middle">Browser</text>
+              <text class="sub" x="85" y="137" text-anchor="middle">localhost:4200</text>
+
+              <rect class="box" x="220" y="80" width="190" height="80" rx="12" />
+              <text class="title" x="315" y="112" text-anchor="middle">Angular</text>
+              <text class="sub" x="315" y="132" text-anchor="middle">Frontend/ · pages,</text>
+              <text class="sub" x="315" y="148" text-anchor="middle">components, services</text>
+
+              <rect class="box accent" x="480" y="80" width="190" height="80" rx="12" />
+              <text class="title" x="575" y="112" text-anchor="middle">Express</text>
+              <text class="sub" x="575" y="132" text-anchor="middle">Backend/ · routes,</text>
+              <text class="sub" x="575" y="148" text-anchor="middle">validation · 127.0.0.1:3000</text>
+
+              <rect class="box accent" x="480" y="190" width="190" height="52" rx="12" />
+              <text class="title" x="575" y="214" text-anchor="middle">Regelmotoren</text>
+              <text class="sub" x="575" y="232" text-anchor="middle">game/engine.ts · rene funktioner</text>
+
+              <rect class="box" x="730" y="80" width="120" height="80" rx="12" />
+              <text class="title" x="790" y="115" text-anchor="middle">SQLite</text>
+              <text class="sub" x="790" y="137" text-anchor="middle">data/app.db</text>
+
+              <path class="arrow" d="M 160 120 L 216 120" />
+              <path class="arrow" d="M 410 120 L 476 120" />
+              <text class="label" x="443" y="108" text-anchor="middle">/api</text>
+              <path class="arrow" d="M 670 120 L 726 120" />
+              <text class="label" x="698" y="108" text-anchor="middle">SQL</text>
+              <path class="arrow" d="M 575 160 L 575 186" />
+
+              <text class="sub" x="430" y="30" text-anchor="middle">
+                Alt kører på din egen computer – intet sendes ud på nettet.
+              </text>
+            </svg>
+          </div>
+          <p>
+            Appen består af to dele. Frontenden er skrevet i Angular og ligger i mappen Frontend.
+            Backenden er Node og Express og ligger i mappen Backend. Data ligger i en lille
+            SQLite-fil.
+          </p>
+          <p>
+            Det vigtigste at vide til opgaverne er regelmotoren. Alle spillets regler – XP, streaks og
+            badges – ligger ét sted, i filen <code>engine.ts</code>. Det er også her, den bedste
+            streak fra demoen bliver regnet ud. Det er rene funktioner: De får afkrydsningerne ind og
+            regner spillets tilstand ud. Intet af det bliver gemt. Det bliver regnet ud forfra hver
+            gang.
+          </p>
+          <p>
+            Det gør reglerne lette at teste. Og det er netop tests, skills bygger på.
+          </p>
+        </section>
+
+        <section id="vscode">
+          <h2>5. Indstil Copilot i VS Code <span class="time">7 min</span></h2>
+          <div class="cue">
+            <p>Del skærmen med Copilot Chat åben. Bed deltagerne åbne chatten og følge med.</p>
+          </div>
+          <p>
+            I demoen så I Copilot arbejde. Før I selv giver den en opgave, skal vi bestemme to ting:
+            hvordan den arbejder, og hvad den må gøre uden at spørge jer først.
+          </p>
+          <p>
+            Det første hedder <em>mode</em>. Vi bruger Interactive. Så svarer Copilot på jeres besked
+            og venter derefter på jer. Det passer til skills, fordi Copilot skal stille jer spørgsmål
+            undervejs. Der findes også Plan, som kun lægger en plan, og Autopilot, som arbejder videre
+            på egen hånd. Dem bruger vi ikke i dag.
+          </p>
+          <div class="cue"><p>Vis mode-vælgeren i chatten, og vælg <strong>Interactive</strong>.</p></div>
+          <p>
+            Det andet hedder <em>permissions</em> – altså tilladelser. Når Copilot arbejder som agent,
+            kører den kommandoer og ændrer filer på jeres computer. Der er tre niveauer.
+          </p>
+          <p>
+            Det første niveau, Manual, er standard. Så bliver I spurgt om alt. Det er sikkert, men I
+            kommer til at klikke “ja” rigtig mange gange.
+          </p>
+          <p>
+            Det andet niveau, Assisted, er det, vi bruger i dag. Her vurderer en model hver handling
+            og spørger kun jer om dem, der bør gennemses. Så ser I, hvornår og hvorfor Copilot beder om
+            lov.
+          </p>
+          <p>
+            Det tredje niveau, Allow all, spørger aldrig – heller ikke før den sletter noget. Det
+            bruger vi ikke.
+          </p>
+          <div class="cue">
+            <p>
+              Vis permissions-vælgeren nederst i chat-feltet, og vælg <strong>Assisted
+              permissions</strong>. Vent, til alle har gjort det.
+            </p>
+          </div>
+          <p>
+            En vigtig ting: Den model, der vurderer handlingerne, kan tage fejl. Så læs altid, hvad
+            Copilot beder om lov til, før I siger ja. Og godkend aldrig noget, I ikke forstår. Er et
+            niveau gråt eller væk hos jer, kan det være, fordi organisationen har slået det fra.
+          </p>
+          <p>
+            Vil I have, at nye chats altid starter sådan, kan I sætte det i jeres indstillinger. Det
+            står her på skærmen.
+          </p>
+          <div class="screen">
+            <p>
+              <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd> → <em>Preferences: Open User Settings
+              (JSON)</em>, og tilføj:
+            </p>
+            <pre><code>"chat.defaultConfiguration": {
+  "mode": "interactive",
+  "approvals": "assisted"
+}</code></pre>
+          </div>
+        </section>
+
+        <section id="retningslinjer">
+          <h2>6. AI-retningslinjer for agenter <span class="time">5 min</span></h2>
+          <p>
+            Når Copilot arbejder som agent, læser den filer, kører kommandoer og ændrer kode. Derfor
+            er der regler på to niveauer: organisationens regler, som gælder for jer, og projektets
+            regler, som gælder for agenten.
+          </p>
+          <div class="todo">
+            <p>
+              <strong>TODO:</strong> Skriv her, hvad du siger om organisationens AI-retningslinjer –
+              hvilke data man må give en AI, hvad man selv skal tjekke, og hvem der har ansvaret for
+              koden – og hvor deltagerne finder dem.
+            </p>
+          </div>
+          <p>
+            Projektets regler står i filen <code>AGENTS.md</code> i roden af mappen. Copilot læser den
+            i starten af hver chat. Det er den fil, der gør, at Copilot opfører sig ens hver gang –
+            uden at I skal skrive det i jeres prompt. Filen er på engelsk, fordi den er skrevet til
+            Copilot.
+          </p>
+          <div class="cue"><p>Åbn <code>AGENTS.md</code>, og scroll til <em>Boundaries</em>.</p></div>
+          <p>
+            Under Boundaries står fx, at appen aldrig må kalde AI eller eksterne tjenester, og at
+            backenden kun må lytte på jeres egen computer.
+          </p>
+          <div class="cue"><p>Scroll til <em>Minimum rules</em> og <em>When to stop</em>.</p></div>
+          <p>
+            Under Minimum rules står, at agenten ikke må bruge git, og at den ikke må installere nye
+            pakker uden at spørge. Og under When to stop står, hvornår den skal stoppe og spørge jer –
+            fx hvis opgaven ikke har acceptkriterier, eller hvis det samme trin er fejlet to gange.
+          </p>
+          <p>
+            Læg mærke til det, når I løser jeres opgave: Når Copilot stopper og spørger, er det tit en
+            af de her regler, den følger.
+          </p>
+        </section>
+
+        <section id="arbejdsgang">
+          <h2>7. Arbejdsgangen med skills <span class="time">6 min</span></h2>
+          <p>
+            Nu til dagens emne: skills. I demoen gik Copilot direkte til koden. En skill er en
+            opskrift, der får den til at gøre noget andet først.
+          </p>
+          <p>
+            Opskriften ligger som en tekstfil i projektet, i mappen <code>.agents/skills</code>, og
+            den starter, når I skriver skråstreg og navnet i chatten. Vores skills starter alle med
+            “dst-”, så I kan se, hvilke der er vores.
+          </p>
+          <div class="cue">
+            <p>Åbn <code>.agents/skills/dst-grill-me/SKILL.md</code>, og vis, at det bare er tekst.</p>
+          </div>
+          <p>
+            Forskellen fra en almindelig prompt er, at opskriften er skrevet én gang, af en, der har
+            tænkt over den. I skal ikke selv huske at bede om tests eller om, at Copilot stopper og
+            spørger. Det står i opskriften.
+          </p>
+          <p>
+            Arbejdsgangen fra opgave til færdig kode har fem trin, og hvert trin er sin egen skill. I
+            starter selv kun to af dem.
+          </p>
+          <div class="screen">
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>Trin</th><th>Skill</th><th>Gør</th><th>Efterlader</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td colspan="4"><strong>Chat A</strong> – du skriver <code>/dst-start-task</code> og opgaven</td></tr>
+                  <tr><td>1</td><td><code>/dst-start-task</code></td><td>Laver acceptkriterier, hvis der ingen er</td><td></td></tr>
+                  <tr><td>2</td><td><code>/dst-grill-me</code></td><td>Udspørger dig om planen</td><td></td></tr>
+                  <tr><td>3</td><td><code>/dst-to-spec</code></td><td>Gemmer opgaven og planen</td><td><code>.scratch/…/spec.md</code></td></tr>
+                  <tr><td colspan="4"><strong>Chat B – ny chat</strong> – du skriver <code>/dst-implement</code> og stien til specen</td></tr>
+                  <tr><td>4</td><td><code>/dst-to-tests</code></td><td>En subagent skriver testene ud fra specen</td><td>Fejlende tests</td></tr>
+                  <tr><td>5</td><td><code>/dst-implement</code></td><td>Skriver koden, til testene består</td><td>Kode og forslag til forbedringer</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p>
+            I den første chat skriver I <code>/dst-start-task</code> og opgaven. Har opgaven ikke
+            acceptkriterier, laver den dem først. Acceptkriterier er de korte linjer, der hedder AC1,
+            AC2 og så videre. De siger præcis, hvad der skal ske, så det kan testes. “Badget gives ved
+            fem afkrydsninger før klokken ni” kan testes. “Badget skal være motiverende” kan ikke.
+          </p>
+          <p>
+            Så udspørger <code>/dst-grill-me</code> jer om planen. Det er her, de fleste fejl bliver
+            fanget: de ting, ingen havde tænkt over. Til sidst gemmer <code>/dst-to-spec</code> det
+            hele i en fil, som vi kalder en spec.
+          </p>
+          <p>
+            I den anden chat skriver I <code>/dst-implement</code> og stien til specen. Først skriver
+            en subagent testene. En subagent er en hjælper med sin egen hukommelse, som kun ser specen
+            og ikke koden. Når I har godkendt testene, skriver <code>/dst-implement</code> koden,
+            indtil testene består – uden at ændre testene.
+          </p>
+          <p>
+            Hvorfor to chats og en subagent? Fordi hvis den samme chat skriver både koden og testene,
+            tester den bare, at koden gør det, den gør – også fejlene. Når testene bliver skrevet et
+            andet sted, ud fra opgaven alene, fanger de det, koden har misforstået. Og fordi alt står i
+            specen, behøver den nye chat ikke at have set den første.
+          </p>
+          <p>
+            Kort sagt: I skriver to ting – <code>/dst-start-task</code> i én chat og
+            <code>/dst-implement</code> i en ny. Resten kører af sig selv. Jeres job er at svare på
+            spørgsmålene, godkende og til sidst gennemgå ændringerne.
+          </p>
+        </section>
+
+        <section id="demo">
+          <h2>8. Demo: med skills <span class="time">10 min</span></h2>
+          <p>Nu den samme opgave som før – med <code>/dst-start-task</code> foran.</p>
+          <div class="cue">
+            <p>Ny chat. Skriv:</p>
+            <div class="prompt">/dst-start-task Vis "Ny rekord! 🏆" i spil-panelet på I dag, når min streak er den længste nogensinde.</div>
+          </div>
+          <div class="cue"><p>Den laver et udkast til acceptkriterier. Vis det.</p></div>
+          <p>
+            Opgaven havde ingen acceptkriterier, så den laver et udkast og beder mig godkende det.
+            Allerede her skal jeg tage stilling til, hvad der tæller som en rekord.
+          </p>
+          <div class="cue">
+            <p>
+              Peg på det, den spørger om – typisk tangering og en mindste længde. Godkend, og vis
+              første runde af <code>/dst-grill-me</code>.
+            </p>
+          </div>
+          <p>
+            Og så går den i gang med at udspørge mig. Læg mærke til, at hvert spørgsmål har et forslag
+            til svar. Er jeg enig, skriver jeg bare “ja”. Ellers siger jeg, hvad jeg vil have i
+            stedet.
+          </p>
+          <div class="cue if"><p>… den ikke har spurgt om tangering:</p></div>
+          <p>
+            Den spurgte ikke om tangering i dag. Så må jeg selv sige det i mit svar. Skills gør ikke
+            Copilot klogere. Men de giver os et fast sted at opdage den slags, før der bliver skrevet
+            kode.
+          </p>
+
+          <h3>Resultatet · 3 min</h3>
+          <p>
+            Resten af vejen tager omkring en halv time, så det har jeg gjort før kurset. Her er den
+            samme opgave, kørt hele vejen igennem.
+          </p>
+          <div class="cue">
+            <p>
+              Skift til VS Code-vinduet med den forberedte kopi. Åbn
+              <code>.scratch/&lt;navn&gt;/tests.md</code>.
+            </p>
+          </div>
+          <p>
+            Det her er listen over testene, som subagenten skrev ud fra specen. Hvert acceptkriterium
+            har sine tests.
+          </p>
+          <div class="cue"><p>Peg på testen for AC2 – tangering.</p></div>
+          <p>
+            Her er testen for AC2: Tangerer man sin gamle rekord, må der ikke stå “Ny rekord”. Den er
+            skrevet af en subagent, der kun havde set opgaven – ikke koden. Så nu er der en test, der
+            holder Copilot fast på det, vi blev enige om.
+          </p>
+          <div class="cue if"><p>… testen for AC2 fejlede undervejs, da du forberedte demoen:</p></div>
+          <p>
+            Da jeg kørte det, fejlede netop den test første gang. Copilot ramte den samme fælde som i
+            demoen før. Men denne gang blev fejlen fanget af testen – ikke af en bruger.
+          </p>
+          <div class="cue">
+            <p>
+              Vis de ændrede filer i chatten, og klik på den fil, der regner rekorden ud, så diffen
+              åbner. Er diffen væk, så brug <em>Timeline</em> – se <a href="#fejlfinding">Fejlfinding</a>.
+            </p>
+          </div>
+          <p>
+            Og så gennemgår jeg ændringerne præcis som før: fil for fil, Keep eller Undo. Forskellen
+            er, at nu ved jeg, hvad koden skal gøre, og der er tests, der viser, at den gør det.
+          </p>
+          <p>
+            Opgave 3 i Opgaver.md er præcis den her opgave, med færdige acceptkriterier. Tag den, hvis
+            I vil prøve det selv.
+          </p>
+          <div class="cue">
+            <p>
+              Luk chatten fra den levende demo. Nåede den at gemme en spec, så slet mappen i
+              <code>.scratch</code>, så den ikke forstyrrer næste gang.
+            </p>
+          </div>
+        </section>
+
+        <section id="opgaver">
+          <h2>9. Opgaver <span class="time">40 min</span></h2>
+          <p>Nu er det jeres tur. Åbn filen Opgaver.md i roden af mappen.</p>
+          <div class="cue">
+            <p>
+              Vis <code>Opgaver.md</code>, og tryk <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd>, så
+              den åbner som preview.
+            </p>
+          </div>
+          <p>
+            Tryk Ctrl, Shift og V, så ser I filen som preview. Så er den lettere at læse.
+          </p>
+          <p>
+            Der er fire opgaver. Hver er en lille feature, og I skal løse den med hele arbejdsgangen.
+            Start med opgave 1 eller 2. Regn med, at I når én opgave, måske to.
+          </p>
+          <p>
+            Sådan gør I: Åbn en ny chat med plusset øverst i chatten. Skriv
+            <code>/dst-start-task</code>, og sæt opgaveteksten ind efter den – det er teksten i den grå
+            boks under opgaven. Svar på spørgsmålene. Er I enige i forslaget, så skriv bare “ja”.
+            Bliv ved, indtil chatten siger, at specen er gemt, og hvad I skal skrive i den næste chat.
+          </p>
+          <p>
+            Åbn så en ny chat, og skriv <code>/dst-implement</code> med den sti, chatten gav jer. Når I
+            har godkendt testene, så klik Keep ved testfilerne. Ændrer Copilot senere i en af dem,
+            dukker filen op igen i listen over ændringer – så kan I se det.
+          </p>
+          <p>
+            Til sidst gennemgår I de ændrede filer i chatten, ligesom jeg gjorde i demoen, og vælger
+            Keep eller Undo.
+          </p>
+          <p>
+            Under hver opgave er der en lukket boks, der hedder “Læg mærke til”. Åbn den først, når I
+            er færdige. Den fortæller, hvad skills gerne skulle fange.
+          </p>
+          <p>I har 40 minutter. Jeg går rundt. Sidder I fast, så ræk hånden op.</p>
+          <div class="screen">
+            <ol class="steps">
+              <li><strong>Ny chat (+):</strong> <code>/dst-start-task</code> + teksten fra den grå boks. Svar på spørgsmålene – “ja” er nok, hvis du er enig.</li>
+              <li><strong>Ny chat (+):</strong> <code>/dst-implement .scratch/&lt;navn&gt;/spec.md</code>. Godkend testene, og klik <strong>Keep</strong> ved testfilerne.</li>
+              <li><strong>Dig:</strong> Klik på de ændrede filer i chatten. <strong>Keep</strong> eller <strong>Undo</strong>.</li>
+            </ol>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>Opgave</th><th>Niveau</th><th>Det viser skills dig</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>1. Ugenumre i heatmappet</td><td><span class="level easy">Let</span></td><td>Et vagt ønske bliver til konkrete acceptkriterier – og testene fanger ugenumrene omkring nytår.</td></tr>
+                  <tr><td>2. Vis, hvad der bliver slettet</td><td><span class="level easy">Let</span></td><td><code>/dst-grill-me</code> lader dig træffe designvalget; testene fanger ental og flertal.</td></tr>
+                  <tr><td>3. Ny personlig rekord</td><td><span class="level medium">Mellem</span></td><td>Opgaven fra demoen – prøv selv, om testene fanger fælden.</td></tr>
+                  <tr><td>4. Badge: Morgenmenneske</td><td><span class="level medium">Mellem</span></td><td>Tidszoner og sommertid – og eksisterende tests, der skal opdateres.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="cue">
+            <ul>
+              <li>Sæt en timer på 35 minutter.</li>
+              <li>Gå rundt. Problemer med opsætningen: se <a href="#fejlfinding">Fejlfinding</a>.</li>
+              <li>
+                Spørg dem, der bliver færdige: “Hvad fangede <code>/dst-grill-me</code> eller
+                testene, som du ikke selv havde tænkt på?” Husk svarene til afslutningen.
+              </li>
+            </ul>
+          </div>
+        </section>
+
+        <section id="afslutning">
+          <h2>10. Afslutning og Del 2 <span class="time">5 min</span></h2>
+          <div class="cue"><p>Saml holdet.</p></div>
+          <p>Lad os samle op. Ræk hånden op, hvis skills fangede noget, I ikke selv havde tænkt på.</p>
+          <div class="cue"><p>Spørg en eller to, hvad det var. Brug svarene, du hørte, mens du gik rundt.</p></div>
+          <p>
+            Det vigtigste fra i dag er, at skills flytter arbejdet frem. I stedet for at rette koden
+            bagefter bruger I tiden på at blive enige om opgaven. Og testene holder Copilot fast på
+            det, I blev enige om.
+          </p>
+          <p>
+            Skills er almindelige tekstfiler i projektet. Så I kan tage dem med til jeres egne
+            projekter og rette dem til.
+          </p>
+          <p>
+            I Del 2 ser vi på automatisering med DevOps, på Copilot for jer, der ikke har et
+            GitHub-abonnement, og på generelle tips om agenter. Vi ser også på tokens og forbrug, på
+            prompt injection, og på hvordan I arbejder sikkert.
+          </p>
+          <p>Tak for i dag.</p>
+        </section>
+
+        <section id="fejlfinding">
+          <h2>11. Fejlfinding</h2>
+          <div class="cue"><p>Opslag til dig, mens du går rundt. Læses ikke op.</p></div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Problem</th><th>Løsning</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>“Backend svarer ikke” i appen</td>
+                  <td>Start backend med <code>npm.cmd start</code> i mappen <code>Backend</code>, og genindlæs siden. Backenden genstarter selv, når Copilot ændrer en fil i den.</td>
+                </tr>
+                <tr>
+                  <td><code>npm.ps1 cannot be loaded because running scripts is disabled</code></td>
+                  <td>PowerShell må ikke køre scripts på computeren. Skriv <code>npm.cmd</code> i stedet for <code>npm</code>, fx <code>npm.cmd start</code>. <em>Start alt</em> bruger allerede <code>npm.cmd</code> på Windows, og <code>AGENTS.md</code> beder Copilot gøre det samme.</td>
+                </tr>
+                <tr>
+                  <td>Netværksfejl under <code>npm install</code></td>
+                  <td>Det er som regel netværket eller en proxy, og det bliver ikke løst på kurset. Lad deltageren følge med hos sidemanden.</td>
+                </tr>
+                <tr>
+                  <td><code>ERR_UNKNOWN_FILE_EXTENSION ".ts"</code>, eller <code>node:sqlite</code> findes ikke</td>
+                  <td>Node.js er for gammel. Installér Node 24 – eller se fallback-afsnittet i <code>README.md</code>.</td>
+                </tr>
+                <tr>
+                  <td><code>EADDRINUSE</code> eller “Port 4200 is already in use”</td>
+                  <td>Appen kører allerede i en anden terminal. Brug den, eller luk den med <kbd>Ctrl</kbd>+<kbd>C</kbd>.</td>
+                </tr>
+                <tr>
+                  <td>Skills dukker ikke op, når man skriver <code>/dst-</code> i chatten</td>
+                  <td>Tjek, at selve kursusmappen er åbnet i VS Code – den, hvor <code>AGENTS.md</code> ligger, ikke en mappe over den – og at indstillingen <code>chat.useAgentSkills</code> er slået til.</td>
+                </tr>
+                <tr>
+                  <td><code>/dst-implement</code> siger, at specen ikke findes</td>
+                  <td>Brug præcis den sti, <code>/dst-start-task</code> skrev til sidst. Specs ligger i <code>.scratch/</code>.</td>
+                </tr>
+                <tr>
+                  <td><code>/dst-implement</code> beder om at køre <code>/dst-to-tests</code> i en ny chat</td>
+                  <td>Subagenter er ikke slået til i deltagerens VS Code. Åbn en ny chat, kør <code>/dst-to-tests</code> med stien til specen, og kør så <code>/dst-implement</code> igen – den finder testene.</td>
+                </tr>
+                <tr>
+                  <td>Copilot har lavet ændringer, som deltageren vil af med</td>
+                  <td>Klik <strong>Undo</strong> ved filerne i chatten. Er chatten lukket, så brug <em>Timeline</em> (næste række), eller pak kursusmappen ud igen.</td>
+                </tr>
+                <tr>
+                  <td>Chatten er lukket, og deltageren vil se, hvad der er ændret i en fil</td>
+                  <td>Åbn filen, og fold <em>Timeline</em> ud nederst i Explorer. Klik på en tidligere version for at se diffen. Højreklik → <em>Restore Contents</em> henter den tilbage.</td>
+                </tr>
+                <tr>
+                  <td>Deltageren vil starte forfra med data</td>
+                  <td>Indstillinger → Nulstil alt, eller kør <code>npm.cmd run seed</code> i <code>Backend</code> for frisk demo-data.</td>
+                </tr>
+                <tr>
+                  <td>Deltageren vil se databasen</td>
+                  <td>Åbn <code>Backend/data/app.db</code> med SQLite-viewer-udvidelsen i VS Code.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="more">Mere om koden, spillets regler og API'et: <a href="dokumentation.html">dokumentation.html</a>.</p>
+        </section>
+
+        <footer>
+          Vanerejsen · manuskript til “Github Copilot - Brug af skills - Del 1” ·
+          <a href="dokumentation.html">Dokumentation</a> · Specifikation:
+          <a href="Input/SPEC.md">Docs/Input/SPEC.md</a>
+        </footer>
+      </main>
+    </div>
+  </body>
+</html>

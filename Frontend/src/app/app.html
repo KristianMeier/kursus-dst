@@ -1,0 +1,32 @@
+<a class="skip-link" href="#main">Spring til indhold</a>
+
+<header class="topbar">
+  <a routerLink="/" class="brand"><span aria-hidden="true">🦊</span> Vanerejsen</a>
+  <nav aria-label="Hovedmenu">
+    <ul>
+      @for (item of navItems(); track item.path) {
+        <li>
+          <a
+            [routerLink]="item.path"
+            routerLinkActive="active"
+            [routerLinkActiveOptions]="{ exact: item.path === '/' }"
+            ariaCurrentWhenActive="page"
+          >
+            <span class="icon" aria-hidden="true">{{ item.icon }}</span>
+            <span class="label">{{ item.label }}</span>
+          </a>
+        </li>
+      }
+    </ul>
+  </nav>
+</header>
+
+<main id="main" tabindex="-1">
+  @if (backendStatus() === 'down') {
+    <p class="error-message" role="alert">
+      Backend svarer ikke. Start den med <code>npm start</code> i mappen <code>Backend</code>, og
+      genindlæs siden.
+    </p>
+  }
+  <router-outlet />
+</main>

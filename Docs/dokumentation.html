@@ -1,0 +1,1000 @@
+<!doctype html>
+<html lang="da">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Vanerejsen – dokumentation</title>
+    <style>
+      :root {
+        --bg: #f4f7f4;
+        --card: #ffffff;
+        --text: #1d2a22;
+        --muted: #55665c;
+        --border: #d9e3dc;
+        --accent: #2a7a4b;
+        --accent-dark: #1f5e39;
+        --accent-soft: #e2f1e7;
+        --code-bg: #f0f3f1;
+        --radius: 14px;
+        --font: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+        --mono: ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', Menlo, monospace;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font: 17px/1.6 var(--font);
+      }
+
+      a {
+        color: var(--accent-dark);
+      }
+
+      :focus-visible {
+        outline: 3px solid var(--accent);
+        outline-offset: 2px;
+      }
+
+      .layout {
+        display: grid;
+        grid-template-columns: 240px minmax(0, 1fr);
+        gap: 2.5rem;
+        max-width: 1180px;
+        margin: 0 auto;
+        padding: 2rem 1.5rem 4rem;
+      }
+
+      /* Table of contents */
+      nav.toc {
+        position: sticky;
+        top: 1.5rem;
+        align-self: start;
+        font-size: 0.95rem;
+      }
+
+      nav.toc p {
+        margin: 0 0 0.5rem;
+        font-weight: 700;
+        color: var(--muted);
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        font-size: 0.75rem;
+      }
+
+      nav.toc ol {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        counter-reset: toc;
+      }
+
+      nav.toc li {
+        counter-increment: toc;
+      }
+
+      nav.toc a {
+        display: block;
+        padding: 0.35rem 0.6rem;
+        border-radius: 8px;
+        color: var(--text);
+        text-decoration: none;
+      }
+
+      nav.toc a::before {
+        content: counter(toc) '. ';
+        color: var(--muted);
+      }
+
+      nav.toc a:hover {
+        background: var(--accent-soft);
+      }
+
+      header.hero {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 2rem 2rem 1.75rem;
+        margin-bottom: 2rem;
+      }
+
+      .eyebrow {
+        margin: 0;
+        color: var(--accent-dark);
+        font-weight: 700;
+        font-size: 0.9rem;
+      }
+
+      h1 {
+        font-size: 2.2rem;
+        line-height: 1.15;
+        margin: 0.25rem 0 0.75rem;
+      }
+
+      h2 {
+        font-size: 1.55rem;
+        line-height: 1.25;
+        margin: 0 0 0.75rem;
+      }
+
+      h3 {
+        font-size: 1.1rem;
+        margin: 1.5rem 0 0.5rem;
+      }
+
+      .lead {
+        font-size: 1.15rem;
+        color: var(--muted);
+        margin: 0;
+        max-width: 60ch;
+      }
+
+      .facts {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        margin: 1.25rem 0 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .facts li {
+        background: var(--accent-soft);
+        color: var(--accent-dark);
+        border-radius: 999px;
+        padding: 0.2rem 0.8rem;
+        font-size: 0.9rem;
+        font-weight: 600;
+      }
+
+      section {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 1.75rem 2rem;
+        margin-bottom: 1.5rem;
+        scroll-margin-top: 1rem;
+      }
+
+      section > p,
+      section li {
+        max-width: 72ch;
+      }
+
+      code {
+        font-family: var(--mono);
+        font-size: 0.88em;
+        background: var(--code-bg);
+        padding: 0.1em 0.35em;
+        border-radius: 5px;
+      }
+
+      pre {
+        font-family: var(--mono);
+        font-size: 0.88rem;
+        line-height: 1.55;
+        background: #1f2a24;
+        color: #e8efe9;
+        padding: 1rem 1.25rem;
+        border-radius: 10px;
+        overflow-x: auto;
+      }
+
+      pre code {
+        background: none;
+        padding: 0;
+        color: inherit;
+      }
+
+      pre .comment {
+        color: #8fb39c;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.95rem;
+        margin: 0.5rem 0 1rem;
+      }
+
+      th,
+      td {
+        text-align: left;
+        padding: 0.55rem 0.75rem;
+        border-bottom: 1px solid var(--border);
+        vertical-align: top;
+      }
+
+      th {
+        background: var(--code-bg);
+        font-weight: 700;
+      }
+
+      .table-wrap {
+        overflow-x: auto;
+      }
+
+      .callout {
+        border-left: 4px solid var(--accent);
+        background: var(--accent-soft);
+        padding: 0.85rem 1.1rem;
+        border-radius: 0 10px 10px 0;
+        margin: 1rem 0;
+      }
+
+      .callout p {
+        margin: 0;
+      }
+
+      .tree {
+        font-family: var(--mono);
+        font-size: 0.88rem;
+        line-height: 1.7;
+        background: var(--code-bg);
+        border-radius: 10px;
+        padding: 1rem 1.25rem;
+        overflow-x: auto;
+        white-space: pre;
+      }
+
+      .tree .note {
+        color: var(--muted);
+      }
+
+      .tree .key {
+        color: var(--accent-dark);
+        font-weight: 700;
+      }
+
+      .diagram {
+        width: 100%;
+        height: auto;
+        display: block;
+        margin: 1rem 0;
+      }
+
+      .diagram .box {
+        fill: #fff;
+        stroke: var(--border);
+        stroke-width: 1.5;
+      }
+
+      .diagram .box.accent {
+        fill: var(--accent-soft);
+        stroke: var(--accent);
+      }
+
+      .diagram text {
+        font-family: var(--font);
+        fill: var(--text);
+      }
+
+      .diagram .title {
+        font-size: 15px;
+        font-weight: 700;
+      }
+
+      .diagram .sub {
+        font-size: 12.5px;
+        fill: var(--muted);
+      }
+
+      .diagram .arrow {
+        stroke: var(--muted);
+        stroke-width: 1.8;
+        fill: none;
+        marker-end: url(#arrowhead);
+      }
+
+      .diagram .label {
+        font-size: 12px;
+        fill: var(--accent-dark);
+        font-weight: 600;
+      }
+
+      .steps {
+        counter-reset: step;
+        list-style: none;
+        padding: 0;
+      }
+
+      .steps > li {
+        counter-increment: step;
+        position: relative;
+        padding-left: 2.6rem;
+        margin-bottom: 1rem;
+      }
+
+      .steps > li::before {
+        content: counter(step);
+        position: absolute;
+        left: 0;
+        top: 0.05rem;
+        width: 1.8rem;
+        height: 1.8rem;
+        border-radius: 50%;
+        background: var(--accent);
+        color: #fff;
+        font-weight: 700;
+        display: grid;
+        place-items: center;
+        font-size: 0.9rem;
+      }
+
+      /* Exercises */
+      .exercise {
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 1.1rem 1.25rem;
+        margin-bottom: 1rem;
+      }
+
+      .exercise h3 {
+        margin: 0 0 0.25rem;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        gap: 0.5rem;
+      }
+
+      .level {
+        font-size: 0.75rem;
+        font-weight: 700;
+        border-radius: 999px;
+        padding: 0.1rem 0.6rem;
+        background: var(--code-bg);
+        color: var(--muted);
+      }
+
+      .level.easy {
+        background: #e2f1e7;
+        color: #1f5e39;
+      }
+
+      .level.medium {
+        background: #fdf1d8;
+        color: #7a5300;
+      }
+
+      .level.hard {
+        background: #f6e1de;
+        color: #8a2c1f;
+      }
+
+      .exercise .files {
+        font-size: 0.9rem;
+        color: var(--muted);
+        margin: 0.25rem 0 0.5rem;
+      }
+
+      details {
+        margin-top: 0.6rem;
+        border-top: 1px dashed var(--border);
+        padding-top: 0.6rem;
+      }
+
+      summary {
+        cursor: pointer;
+        font-weight: 600;
+        color: var(--accent-dark);
+      }
+
+      .prompt {
+        font-family: var(--mono);
+        font-size: 0.88rem;
+        background: var(--code-bg);
+        border-radius: 8px;
+        padding: 0.6rem 0.8rem;
+        margin: 0.5rem 0;
+        white-space: pre-wrap;
+      }
+
+      .grid-2 {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 1rem;
+      }
+
+      .tip {
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 1rem 1.1rem;
+      }
+
+      .tip h3 {
+        margin-top: 0;
+      }
+
+      .tip p {
+        margin: 0.25rem 0 0;
+      }
+
+      kbd {
+        font-family: var(--mono);
+        font-size: 0.82em;
+        border: 1px solid var(--border);
+        border-bottom-width: 2px;
+        border-radius: 5px;
+        padding: 0.05em 0.4em;
+        background: #fff;
+      }
+
+      footer {
+        color: var(--muted);
+        font-size: 0.9rem;
+        text-align: center;
+        margin-top: 2rem;
+      }
+
+      @media (max-width: 860px) {
+        .layout {
+          grid-template-columns: 1fr;
+        }
+
+        nav.toc {
+          position: static;
+          background: var(--card);
+          border: 1px solid var(--border);
+          border-radius: var(--radius);
+          padding: 1rem;
+        }
+
+        section,
+        header.hero {
+          padding: 1.25rem;
+        }
+
+        h1 {
+          font-size: 1.75rem;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+      }
+
+      nav.toc p.toc-more {
+        margin-top: 1rem;
+        padding-top: 0.75rem;
+        border-top: 1px solid var(--border);
+        font-size: 0.95rem;
+        text-transform: none;
+        letter-spacing: normal;
+      }
+
+      nav.toc .toc-more a::before {
+        content: none;
+      }
+
+      .more {
+        margin-top: 1.25rem;
+        color: var(--muted);
+      }
+
+      /* Print and PDF: A4, no menu, no card frames, light code blocks, everything unfolded. */
+      @page {
+        size: A4;
+        margin: 16mm 15mm 18mm;
+      }
+
+      @media print {
+        html {
+          scroll-behavior: auto;
+        }
+
+        body {
+          background: #fff;
+          color: #000;
+          font-size: 10.5pt;
+          line-height: 1.45;
+        }
+
+        nav.toc,
+        summary::marker {
+          display: none;
+        }
+
+        .layout {
+          display: block;
+          max-width: none;
+          padding: 0;
+        }
+
+        header.hero,
+        section {
+          border: 0;
+          border-radius: 0;
+          padding: 0;
+          margin: 0 0 1.5rem;
+          background: none;
+        }
+
+        section {
+          break-inside: auto;
+        }
+
+        /* Each numbered chapter starts on a new page, except the first. */
+        section + section {
+          break-before: page;
+        }
+
+        h1,
+        h2,
+        h3,
+        summary {
+          break-after: avoid;
+        }
+
+        p,
+        li {
+          orphans: 3;
+          widows: 3;
+        }
+
+        table,
+        tr,
+        pre,
+        .tree,
+        .diagram,
+        .tip,
+        .callout,
+        .exercise,
+        .prompt {
+          break-inside: avoid;
+        }
+
+        .table-wrap,
+        .tree,
+        pre {
+          overflow: visible;
+        }
+
+        pre {
+          background: #f4f4f4;
+          color: #000;
+          border: 1px solid #ccc;
+          white-space: pre-wrap;
+        }
+
+        pre .comment {
+          color: #555;
+        }
+
+        .tree {
+          white-space: pre-wrap;
+          border: 1px solid #ccc;
+        }
+
+        th {
+          background: #eee;
+        }
+
+        th,
+        td {
+          border-bottom-color: #bbb;
+        }
+
+        .tip,
+        .exercise,
+        .callout {
+          border-color: #bbb;
+          background: none;
+        }
+
+        .facts li {
+          border: 1px solid #bbb;
+          background: none;
+        }
+
+        details {
+          border-top: 0;
+          padding-top: 0;
+        }
+
+        summary {
+          color: #000;
+        }
+
+        /* Show where external links go, since nobody can click on paper. */
+        a[href^='http']::after {
+          content: ' (' attr(href) ')';
+          font-size: 0.85em;
+          color: #444;
+          word-break: break-all;
+        }
+
+        footer {
+          margin-top: 1rem;
+        }
+      }
+    </style>
+    <script>
+      // Print every hint and prompt: open all <details> while printing, then restore them.
+      addEventListener('beforeprint', () => {
+        for (const d of document.querySelectorAll('details:not([open])')) {
+          d.dataset.printOpened = '';
+          d.open = true;
+        }
+      });
+      addEventListener('afterprint', () => {
+        for (const d of document.querySelectorAll('details[data-print-opened]')) {
+          delete d.dataset.printOpened;
+          d.open = false;
+        }
+      });
+    </script>
+  </head>
+  <body>
+    <div class="layout">
+      <nav class="toc" aria-label="Indhold">
+        <p>Indhold</p>
+        <ol>
+          <li><a href="#arkitektur">Arkitektur</a></li>
+          <li><a href="#rundtur">Rundtur i koden</a></li>
+          <li><a href="#regler">Spillets regler</a></li>
+          <li><a href="#api">API</a></li>
+          <li><a href="#copilot">Copilot i VS Code</a></li>
+        </ol>
+        <p class="toc-more"><a href="kursusmateriale.html">← Manuskript</a></p>
+      </nav>
+      <main>
+        <header class="hero">
+          <p class="eyebrow">Github Copilot - Brug af skills - Del 1</p>
+          <h1>Vanerejsen – dokumentation</h1>
+          <p class="lead">
+            Til opslag: hvordan appen er bygget, spillets regler, API'et og Copilot i VS Code. Du
+            behøver ikke læse det for at lave opgaverne – de står i <code>Opgaver.md</code>.
+          </p>
+        </header>
+
+        <section id="arkitektur">
+          <h2>1. Arkitektur</h2>
+          <p>
+            To små programmer, der kører på din egen computer. Angular-udviklingsserveren sender
+            alle kald til <code>/api</code> videre til backend (det er “proxy” i
+            <code>Frontend/proxy.conf.json</code>).
+          </p>
+
+          <svg
+            class="diagram"
+            viewBox="0 0 860 250"
+            role="img"
+            aria-label="Browser til Angular på port 4200, videre via proxy til Express på port 3000, som bruger regelmotoren og SQLite-filen app.db"
+          >
+            <defs>
+              <marker id="arrowhead" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path d="M 0 0 L 10 5 L 0 10 z" fill="#55665c" />
+              </marker>
+            </defs>
+
+            <rect class="box" x="10" y="80" width="150" height="80" rx="12" />
+            <text class="title" x="85" y="115" text-anchor="middle">Browser</text>
+            <text class="sub" x="85" y="137" text-anchor="middle">localhost:4200</text>
+
+            <rect class="box" x="220" y="80" width="190" height="80" rx="12" />
+            <text class="title" x="315" y="112" text-anchor="middle">Angular</text>
+            <text class="sub" x="315" y="132" text-anchor="middle">Frontend/ · pages,</text>
+            <text class="sub" x="315" y="148" text-anchor="middle">components, services</text>
+
+            <rect class="box accent" x="480" y="80" width="190" height="80" rx="12" />
+            <text class="title" x="575" y="112" text-anchor="middle">Express</text>
+            <text class="sub" x="575" y="132" text-anchor="middle">Backend/ · routes,</text>
+            <text class="sub" x="575" y="148" text-anchor="middle">validation · 127.0.0.1:3000</text>
+
+            <rect class="box accent" x="480" y="190" width="190" height="52" rx="12" />
+            <text class="title" x="575" y="214" text-anchor="middle">Regelmotoren</text>
+            <text class="sub" x="575" y="232" text-anchor="middle">game/engine.ts · rene funktioner</text>
+
+            <rect class="box" x="730" y="80" width="120" height="80" rx="12" />
+            <text class="title" x="790" y="115" text-anchor="middle">SQLite</text>
+            <text class="sub" x="790" y="137" text-anchor="middle">data/app.db</text>
+
+            <path class="arrow" d="M 160 120 L 216 120" />
+            <path class="arrow" d="M 410 120 L 476 120" />
+            <text class="label" x="443" y="108" text-anchor="middle">/api</text>
+            <path class="arrow" d="M 670 120 L 726 120" />
+            <text class="label" x="698" y="108" text-anchor="middle">SQL</text>
+            <path class="arrow" d="M 575 160 L 575 186" />
+
+            <text class="sub" x="430" y="30" text-anchor="middle">
+              Alt kører på din egen computer – intet sendes ud på nettet.
+            </text>
+          </svg>
+
+          <h3>Tre beslutninger, der gør koden let at arbejde med</h3>
+          <ul>
+            <li>
+              <strong>Intet build-trin i backend.</strong> Node 24 kan køre TypeScript direkte (“type
+              stripping”). Derfor må koden ikke bruge <code>enum</code>, <code>namespace</code> eller
+              parameter properties.
+            </li>
+            <li>
+              <strong>Databasen er én fil.</strong> <code>node:sqlite</code> er bygget ind i Node,
+              så der skal ikke installeres eller kompileres noget. Filen oprettes automatisk ved
+              første start.
+            </li>
+            <li>
+              <strong>Spiltilstanden gemmes aldrig.</strong> XP, niveau, streak og badges
+              beregnes forfra ud fra afkrydsningerne hver gang. Derfor er “fortryd” og “nulstil”
+              trivielle, og tallene kan ikke komme ud af trit.
+            </li>
+          </ul>
+        </section>
+
+        <section id="rundtur">
+          <h2>2. Rundtur i koden</h2>
+          <p>Du behøver ikke at kende koden for at løse øvelserne – Copilot finder selv rundt. Er du nysgerrig, er de vigtigste filer markeret med grønt.</p>
+          <div class="tree">Kursus-v2/
+├─ <span class="key">Docs/Input/SPEC.md</span>            <span class="note"># hele specifikationen</span>
+├─ AGENTS.md                     <span class="note"># projektets regler til Copilot</span>
+├─ CODING_STANDARDS.md           <span class="note"># kodestil og testkonventioner</span>
+├─ .agents/skills/               <span class="note"># de fem skills         </span>
+├─ .vscode/                      <span class="note"># "Start alt", debug og anbefalede udvidelser</span>
+├─ Backend/
+│  └─ src/
+│     ├─ server.ts               <span class="note"># starter serveren på 127.0.0.1:3000</span>
+│     ├─ <span class="key">app.ts</span>                  <span class="note"># samler alle ruter – læs denne først</span>
+│     ├─ game/
+│     │  ├─ <span class="key">config.ts</span>            <span class="note"># alle tal i spillet (XP, bonus, fryse-dage …)</span>
+│     │  ├─ <span class="key">engine.ts</span>            <span class="note"># spillets regler: computeGameState()</span>
+│     │  ├─ engine.test.ts       <span class="note"># tests for alle regler</span>
+│     │  ├─ stats.ts             <span class="note"># heatmap og "mest gennemførte vane"</span>
+│     │  └─ dates.ts             <span class="note"># små hjælpere til 'ÅÅÅÅ-MM-DD'</span>
+│     ├─ routes/                 <span class="note"># én fil pr. API-område + tests</span>
+│     ├─ db/                     <span class="note"># schema.sql og al SQL (repositories)</span>
+│     └─ validation/             <span class="note"># små valideringsfunktioner, danske fejlbeskeder</span>
+└─ Frontend/
+   └─ src/app/
+      ├─ app.routes.ts           <span class="note"># hvilken side vises på hvilken adresse</span>
+      ├─ pages/                  <span class="note"># én mappe pr. side (today, journey, stats …)</span>
+      ├─ components/             <span class="note"># genbrugelige dele (game-panel, heatmap …)</span>
+      ├─ services/               <span class="note"># én service pr. API-område</span>
+      └─ utils/                  <span class="note"># datoer på dansk, fejlbeskeder</span></div>
+
+          <h3>Sådan rejser et klik gennem koden</h3>
+          <p>Når du krydser “Gå en tur” af på forsiden, sker dette:</p>
+          <ol>
+            <li>
+              <code>pages/today/today-page.ts</code> → <code>toggle()</code> markerer vanen med det
+              samme og kalder <code>TodayService.checkIn()</code>.
+            </li>
+            <li>
+              <code>services/today.service.ts</code> sender <code>POST /api/checkins</code>.
+            </li>
+            <li>
+              <code>routes/checkins.ts</code> validerer input, beregner spiltilstanden
+              <em>før</em>, gemmer afkrydsningen og beregner spiltilstanden <em>efter</em>.
+            </li>
+            <li>
+              <code>game/engine.ts</code> → <code>newBadges(før, efter)</code> finder nye badges.
+            </li>
+            <li>Svaret (ny spiltilstand + nye badges) vises i spil-panelet og som “Nyt badge”.</li>
+          </ol>
+        </section>
+
+        <section id="regler">
+          <h2>3. Spillets regler</h2>
+          <p>
+            Alle tal står i <code>Backend/src/game/config.ts</code>. Selve reglerne står i
+            <code>engine.ts</code>, som kun indeholder rene funktioner: ingen database og intet
+            systemur – “i dag” sendes ind som parameter. Det gør dem lette at teste.
+          </p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Regel</th>
+                  <th>Værdi</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>XP pr. afkrydsning</td><td>10</td></tr>
+                <tr><td>Bonus, når alle dagens vaner er gjort</td><td>+15</td></tr>
+                <tr><td>Niveau <em>n</em> → <em>n</em>+1</td><td>kræver 50 × <em>n</em> XP</td></tr>
+                <tr><td>Streak</td><td>dage i træk med mindst én afkrydsning</td></tr>
+                <tr>
+                  <td>Fryse-dage</td>
+                  <td>
+                    1 pr. 7 dages streak, maks 2 på lager. Bruges automatisk på en dag uden
+                    afkrydsning.
+                  </td>
+                </tr>
+                <tr><td>Comeback-bonus</td><td>første afkrydsning efter en brudt streak giver dobbelt XP</td></tr>
+                <tr><td>Etaper på rejsen</td><td>+1 pr. dag med mindst én afkrydsning, maks 66</td></tr>
+                <tr><td>Afkrydsning bagud</td><td>kun i dag og i går</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>Sådan virker <code>computeGameState(habits, checkins, today)</code></h3>
+          <p>
+            Funktionen går dag for dag fra den første afkrydsning frem til i dag. For hver dag:
+          </p>
+          <ul>
+            <li>
+              <strong>Ingen afkrydsning?</strong> Er det i dag, sker der intet (dagen er ikke
+              slut). Ellers bruges en fryse-dag, hvis der er en – ellers brydes streaken.
+            </li>
+            <li>
+              <strong>Afkrydsninger?</strong> +10 XP for hver (dobbelt for den første efter en
+              brudt streak), +15 hvis alle dagens vaner er gjort, streaken og etapen stiger med 1,
+              og hver 7. dag i streaken giver en fryse-dag.
+            </li>
+          </ul>
+          <p>Til sidst tjekkes de 8 badges:</p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Badge</th><th>Sådan får du det</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>👣 Første skridt</td><td>første afkrydsning</td></tr>
+                <tr><td>📅 En hel uge</td><td>7 dages streak</td></tr>
+                <tr><td>🗓️ To uger</td><td>14 dages streak</td></tr>
+                <tr><td>⭐ Perfekt dag</td><td>alle vaner gjort på én dag</td></tr>
+                <tr><td>💪 Comeback</td><td>comeback-bonus brugt</td></tr>
+                <tr><td>⛰️ Halvvejs</td><td>etape 33</td></tr>
+                <tr><td>🏁 Rejsen er slut</td><td>etape 66</td></tr>
+                <tr><td>🧺 Samler</td><td>5 forskellige vaner gennemført mindst én gang</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="callout">
+            <p>
+              Hvorfor 66? Det er det gennemsnitlige antal dage, før en ny vane bliver automatisk
+              (Lally m.fl., 2009).
+            </p>
+          </div>
+        </section>
+
+        <section id="api">
+          <h2>4. API</h2>
+          <p>
+            Alle ruter ligger under <code>/api</code>. Fejl har altid formen
+            <code>{ error: { code, message } }</code> med en dansk besked.
+          </p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Metode</th><th>Rute</th><th>Formål</th><th>Fil</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>GET</td><td><code>/api/health</code></td><td>svarer <code>{ ok: true }</code></td><td>health.ts</td></tr>
+                <tr><td>GET / POST</td><td><code>/api/habits</code></td><td>list / opret vaner</td><td>habits.ts</td></tr>
+                <tr><td>PUT / DELETE</td><td><code>/api/habits/:id</code></td><td>redigér / slet</td><td>habits.ts</td></tr>
+                <tr><td>GET</td><td><code>/api/today?date=</code></td><td>dagens vaner + spiltilstand</td><td>today.ts</td></tr>
+                <tr><td>POST</td><td><code>/api/checkins</code></td><td>kryds af → spiltilstand + nye badges</td><td>checkins.ts</td></tr>
+                <tr><td>DELETE</td><td><code>/api/checkins?habitId=&amp;date=</code></td><td>fortryd</td><td>checkins.ts</td></tr>
+                <tr><td>GET</td><td><code>/api/game?date=</code></td><td>spiltilstand</td><td>game.ts</td></tr>
+                <tr><td>GET</td><td><code>/api/stats?date=</code></td><td>heatmap, nøgletal, badges</td><td>stats.ts</td></tr>
+                <tr><td>GET / PUT</td><td><code>/api/settings</code></td><td>indstillinger og beta-features</td><td>settings.ts</td></tr>
+                <tr><td>POST</td><td><code>/api/admin/seed</code></td><td>indlæs demo-data</td><td>admin.ts</td></tr>
+                <tr><td>POST</td><td><code>/api/admin/reset</code></td><td>nulstil (kræver <code>{ "confirm": "NULSTIL" }</code>)</td><td>admin.ts</td></tr>
+                <tr><td>GET</td><td><code>/api/export</code></td><td>alle data som JSON-fil</td><td>admin.ts</td></tr>
+                <tr><td>GET / POST</td><td><code>/api/calories/items</code></td><td>mine varer (søg med <code>?q=</code>)</td><td>calories.ts</td></tr>
+                <tr><td>GET / POST</td><td><code>/api/calories/entries</code></td><td>dagens indgange / tilføj</td><td>calories.ts</td></tr>
+                <tr><td>PUT / DELETE</td><td><code>/api/calories/entries/:id</code></td><td>ret / slet indgang</td><td>calories.ts</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            Prøv selv: åbn <a href="http://127.0.0.1:3000/api/health">127.0.0.1:3000/api/health</a>
+            eller <a href="http://127.0.0.1:3000/api/game">127.0.0.1:3000/api/game</a>, mens
+            backend kører.
+          </p>
+        </section>
+
+        <section id="copilot">
+          <h2>5. Copilot i VS Code</h2>
+          <div class="grid-2">
+            <div class="tip">
+              <h3>Inline-forslag</h3>
+              <p>
+                Skriv en kommentar eller starten af en funktion og tryk <kbd>Tab</kbd> for at tage
+                imod. <kbd>Alt</kbd>+<kbd>]</kbd> viser næste forslag.
+              </p>
+            </div>
+            <div class="tip">
+              <h3>Copilot Chat</h3>
+              <p>
+                <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>I</kbd>. Brug <code>#file</code> eller træk
+                filer ind for at give Copilot den rigtige kontekst.
+              </p>
+            </div>
+            <div class="tip">
+              <h3>Inline Chat</h3>
+              <p>
+                Markér kode og tryk <kbd>Ctrl</kbd>+<kbd>I</kbd>: “Forklar”, “Omskriv”, “Tilføj
+                fejlhåndtering”.
+              </p>
+            </div>
+            <div class="tip">
+              <h3>Agent mode</h3>
+              <p>
+                Lad Copilot ændre flere filer og køre tests selv. Gennemgå altid ændringerne, før
+                du gemmer dem.
+              </p>
+            </div>
+          </div>
+
+          <h3>Projektets filer til Copilot</h3>
+          <p>Tre slags filer styrer, hvordan Copilot arbejder i projektet:</p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Fil</th><th>Hvornår læses den</th><th>Hvad står der</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>AGENTS.md</code></td>
+                  <td>I hver session – Copilot Chat læser den automatisk</td>
+                  <td>Det, der altid gælder: kommandoer, arkitektur, grænser (engelsk kode, danske
+                    tekster, ingen <code>any</code>, ingen netværkskald) og arbejdsgangen</td>
+                </tr>
+                <tr>
+                  <td><code>CODING_STANDARDS.md</code></td>
+                  <td>Når der skrives tests, og ved review</td>
+                  <td>Kodestil og testkonventioner</td>
+                </tr>
+                <tr>
+                  <td><code>.agents/skills/&lt;navn&gt;/SKILL.md</code></td>
+                  <td>Når du skriver <code>/navn</code> i chatten</td>
+                  <td>En arbejdsgang med trin – se tabellen under <em>Skills</em> i <code>AGENTS.md</code></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            <code>.github/copilot-instructions.md</code> henviser kun til <code>AGENTS.md</code>. Den
+            er der for Visual Studio, som ikke selv læser <code>AGENTS.md</code>.
+          </p>
+
+          <h3>Hvad hører til hvor?</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Spørgsmål</th><th>Hører til</th><th>Eksempel</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Gælder det i hver session?</td><td><code>AGENTS.md</code></td><td><code>npm test</code>-kommandoerne, “regelmotoren bruger aldrig systemuret”</td></tr>
+                <tr><td>Tjekkes det ved review?</td><td><code>CODING_STANDARDS.md</code></td><td>Testnavne som sætninger, danske fejlbeskeder, 44 px trykflader</td></tr>
+                <tr><td>Er det en opgave med trin?</td><td>En skill</td><td>Start på en opgave, tests fra acceptkriterierne</td></tr>
+                <tr><td>Skal det håndhæves?</td><td>Et automatisk tjek</td><td>TypeScript <code>strict</code>, ESLint, Prettier, 100 % testdækning af <code>engine.ts</code></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="callout">
+            <p>
+              <strong>Kan Copilot læse det ud af koden?</strong> Så skal det ingen af stederne.
+              Hold <code>AGENTS.md</code> kort – alt i den læses i hver eneste session.
+            </p>
+          </div>
+
+          <h3>Gode vaner</h3>
+          <ul>
+            <li><strong>Ny chat pr. opgave</strong> – en lille kontekst er billigere og giver bedre svar.</li>
+            <li><strong>Peg på filer</strong> med <code>#file</code> i stedet for at indsætte store mængder tekst.</li>
+            <li><strong>Bed om bevis:</strong> kommandoer og resultater, ikke “det virker”. Bed Copilot køre <code>npm test</code> efter hver ændring.</li>
+            <li><strong>Vælg model efter opgaven:</strong> den stærkeste til planlægning, hvor en fejl koster mest – en billig og hurtig til små spørgsmål.</li>
+            <li><strong>Gennemgå altid ændringerne</strong>, før du beholder dem.</li>
+          </ul>
+        </section>
+
+        <footer>
+          Vanerejsen · demo-projekt til “Github Copilot - Brug af skills - Del 1” ·
+          <a href="kursusmateriale.html">Manuskript</a> · Specifikation:
+          <a href="Input/SPEC.md">Docs/Input/SPEC.md</a>
+        </footer>      </main>
+    </div>
+  </body>
+</html>

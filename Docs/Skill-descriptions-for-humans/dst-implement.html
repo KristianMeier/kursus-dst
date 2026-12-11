@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="da">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>/dst-implement – skill forklaret</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main>
+      <p class="eyebrow">Skill 5 af 5</p>
+      <h1><code>/dst-implement</code></h1>
+      <p class="lead">Får en subagent til at skrive testene, skriver så koden, så testene består – uden at røre dem – og slutter med en retro.</p>
+
+      <ol class="flow" aria-label="Arbejdsgangen">
+        <li>/dst-start-task</li>
+        <li>/dst-grill-me</li>
+        <li>/dst-to-spec</li>
+        <li>/dst-to-tests</li>
+        <li class="current" aria-current="step">/dst-implement</li>
+      </ol>
+
+      <h2>Kort fortalt</h2>
+      <table class="facts">
+        <tr><th>Startes af</th><td>Kun dig: <code>/dst-implement .scratch/early-bird-badge/spec.md</code> – tilføj <code>--notest</code> for at springe test-subagenten over</td></tr>
+        <tr><th>Chat</th><td>B – <strong>en ny chat</strong>, ikke den, der lavede planen. Testene skrives af en subagent med sin egen kontekst.</td></tr>
+        <tr><th>Skal bruge</th><td>Specen fra <code>/dst-start-task</code></td></tr>
+        <tr><th>Efterlader</th><td>Testene, koden, grønne tests, en liste over de ændrede filer og forslag til forbedringer</td></tr>
+      </table>
+
+      <h2>Sådan gør den</h2>
+      <ol>
+        <li><strong>Læser specen</strong> og siger opgavens titel, før den starter.</li>
+        <li><strong>Får testene skrevet.</strong> Ligger der ikke en <code>tests.md</code> ved siden af specen, starter den <code>/dst-to-tests</code> som en <em>subagent</em> – en hjælper med sin egen kontekst, der kun ser specen. Den viser dig subagentens rapport og venter, til du har godkendt testene. Så beder den dig klikke <strong>Keep</strong> ved testfilerne – ændrer den senere i dem, dukker filen op igen i chatten. Med <code>--notest</code> springer den det over og skriver selv en lille test før koden – til små rettelser uden acceptkriterier.</li>
+        <li><strong>Får testene til at bestå</strong> – uden at ændre, springe over eller slette dem.</li>
+        <li><strong>Bygger i små skridt</strong> og kører den enkelte testfil ofte. Til sidst kører den alle tjek fra <code>AGENTS.md</code>: tests, typecheck, lint og testdækning.</li>
+        <li><strong>Gennemgår sin egen ændring</strong> mod specen, <code>AGENTS.md</code> og <code>CODING_STANDARDS.md</code> og fortæller, hvad du skal kigge ekstra efter.</li>
+        <li><strong>Afleverer:</strong> lister de filer, den har ændret, med én linje om hver, og bekræfter, at den ikke har rørt testene.</li>
+        <li><strong>Retro – kører altid af sig selv.</strong> Den ser tilbage på chatten og foreslår forbedringer til omgivelserne, ikke til koden:
+          <ul>
+            <li>henvisninger i <code>AGENTS.md</code>, der havde sparet søgning</li>
+            <li>automatiske tjek, der havde fanget en fejl</li>
+            <li>regler til <code>CODING_STANDARDS.md</code> – eller linjer, der kan slettes</li>
+            <li>trin i en skill, der førte på afveje eller manglede</li>
+          </ul>
+          Forslagene står i rækkefølge efter vigtighed. Den laver dem ikke selv – du vælger.
+        </li>
+      </ol>
+
+      <div class="stop">
+        <strong>Den stopper og spørger, når …</strong>
+        <ul>
+          <li>en test ser forkert ud – den retter ikke selv testen</li>
+          <li>subagenten stopper eller har spørgsmål til acceptkriterierne – så giver den dem videre til dig</li>
+          <li>der ikke er et subagent-værktøj – så beder den dig køre <code>/dst-to-tests</code> i en ny chat</li>
+          <li>samme trin er fejlet to gange</li>
+        </ul>
+        <strong>Du bestemmer.</strong> Du klikker på de ændrede filer i chatten, ser diffen og vælger, om du vil beholde eller fortryde dem.
+      </div>
+
+      <footer>
+        Kilde: <code>.agents/skills/dst-implement/SKILL.md</code> og <code>RETRO.md</code> · Bygger på Matt Pococks <em>implement</em> og <em>retro</em>
+      </footer>
+    </main>
+    <nav class="pager" aria-label="Skills">
+      <a href="dst-to-tests.html">← /dst-to-tests</a>
+      <a href="../kursusmateriale.html#arbejdsgang">Arbejdsgangen →</a>
+    </nav>
+  </body>
+</html>

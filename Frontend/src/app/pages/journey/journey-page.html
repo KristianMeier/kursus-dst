@@ -1,0 +1,27 @@
+<h1>Rejsen</h1>
+<p class="muted">
+  Hver dag med mindst én afkrydsning flytter ræven én etape frem. 66 dage er det gennemsnitlige
+  antal dage, før en vane bliver automatisk.
+</p>
+
+@if (error()) {
+  <p class="error-message" role="alert">{{ error() }}</p>
+}
+
+@if (game(); as game) {
+  <section class="card">
+    <app-journey-path [stage]="game.stage" />
+  </section>
+
+  <section class="card summary">
+    <p class="stage">Etape {{ game.stage }} af 66</p>
+    @if (game.nextMilestone; as milestone) {
+      <p class="muted">
+        {{ milestone.label }} om {{ milestone.daysLeft }}
+        {{ milestone.daysLeft === 1 ? 'dag' : 'dage' }}
+      </p>
+    } @else {
+      <p class="muted">Rejsen er fuldført! 🎉</p>
+    }
+  </section>
+}

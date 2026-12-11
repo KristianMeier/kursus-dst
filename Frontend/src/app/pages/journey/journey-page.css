@@ -1,0 +1,12 @@
+.summary {
+  text-align: center;
+}
+
+.summary p {
+  margin: 0;
+}
+
+.stage {
+  font-size: 1.3rem;
+  font-weight: 700;
+}

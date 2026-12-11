@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="da">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>/dst-start-task – skill forklaret</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main>
+      <p class="eyebrow">Skill 1 af 5</p>
+      <h1><code>/dst-start-task</code></h1>
+      <p class="lead">Gør en opgave klar til arbejde: tager den opgave, du indsætter i chatten, laver acceptkriterier, hvis der ikke er nogen, og udspørger dig om planen, til den er gemt som spec.</p>
+
+      <ol class="flow" aria-label="Arbejdsgangen">
+        <li class="current" aria-current="step">/dst-start-task</li>
+        <li>/dst-grill-me</li>
+        <li>/dst-to-spec</li>
+        <li>/dst-to-tests</li>
+        <li>/dst-implement</li>
+      </ol>
+
+      <h2>Kort fortalt</h2>
+      <table class="facts">
+        <tr><th>Startes af</th><td>Dig: <code>/dst-start-task</code> efterfulgt af en opgave, du har kopieret fra <code>Opgaver.md</code> – eller bare en beskrivelse, fx <code>/dst-start-task Vis ugenumre i heatmappet</code></td></tr>
+        <tr><th>Chat</th><td>A – <code>/dst-grill-me</code> og <code>/dst-to-spec</code> kører bagefter i samme chat</td></tr>
+        <tr><th>Skal bruge</th><td>Opgaven i chatten – den leder ikke selv efter den nogen steder</td></tr>
+        <tr><th>Efterlader</th><td>Specen <code>.scratch/&lt;slug&gt;/spec.md</code>, fx <code>.scratch/early-bird-badge/spec.md</code>, med opgaven og dens acceptkriterier</td></tr>
+      </table>
+
+      <h2>Sådan gør den</h2>
+      <ol>
+        <li><strong>Læser opgaven, du har indsat.</strong> Har den acceptkriterier (<code>AC1: …</code>), bruger den dem, som de står. Har du ikke indsat noget, beder den dig om en opgave.</li>
+        <li><strong>Laver acceptkriterier</strong>, hvis opgaven ikke har nogen eller de er for uklare til at teste: titel, beskrivelse og <code>AC1: …</code>, <code>AC2: …</code>. Den viser dig udkastet og går først videre, når du har godkendt det.</li>
+        <li><strong>Vælger et kort engelsk navn</strong> til opgaven, fx <code>early-bird-badge</code>. Specen kommer til at hedde <code>.scratch/early-bird-badge/spec.md</code>.</li>
+        <li><strong>Viser en rapport:</strong> opgave, stien til specen, “klar til planlægning”, beskrivelsen og acceptkriterierne.</li>
+        <li><strong>Udspørger dig om planen</strong> med <code>/dst-grill-me</code> – altid, også ved små opgaver; så er runderne bare korte.</li>
+        <li><strong>Gemmer planen</strong> med <code>/dst-to-spec</code>, når du har bekræftet den. Opgaven og acceptkriterierne kommer med i specen, så næste chat kan arbejde ud fra den alene.</li>
+        <li><strong>Peger på næste trin:</strong> <code>/dst-implement &lt;spec&gt;</code> i en ny chat.</li>
+      </ol>
+
+      <div class="stop">
+        <strong>Den stopper og spørger, når …</strong>
+        <ul>
+          <li>du ikke har indsat en opgave</li>
+          <li>du ikke har godkendt de acceptkriterier, den foreslår</li>
+          <li>der allerede ligger en spec med samme navn</li>
+        </ul>
+      </div>
+
+      <footer>
+        Kilde: <code>.agents/skills/dst-start-task/SKILL.md</code> · Github Copilot - Brug af skills - Del 1
+      </footer>
+    </main>
+    <nav class="pager" aria-label="Skills">
+      <a href="../kursusmateriale.html#arbejdsgang">← Arbejdsgangen</a>
+      <a href="dst-grill-me.html">/dst-grill-me →</a>
+    </nav>
+  </body>
+</html>

@@ -1,0 +1,44 @@
+svg {
+  max-width: 440px;
+  margin: 0 auto;
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.segment {
+  fill: none;
+  stroke: var(--color-grey);
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+
+.segment.reached {
+  stroke: var(--color-accent);
+}
+
+.dot {
+  fill: #fff;
+  stroke: var(--color-grey);
+  stroke-width: 2.5;
+}
+
+.dot.reached {
+  fill: var(--color-accent);
+  stroke: var(--color-accent);
+}
+
+.milestone {
+  stroke-width: 3;
+}
+
+.milestone-icon {
+  font-size: 14px;
+  text-anchor: middle;
+}
+
+.fox {
+  font-size: 24px;
+  text-anchor: middle;
+}

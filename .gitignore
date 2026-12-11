@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.angular/
+Backend/data/*.db
+Backend/data/*.db-*
+*.log
+.scratch/
+.DS_Store

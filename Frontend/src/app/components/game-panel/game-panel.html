@@ -1,0 +1,40 @@
+<section class="card panel" aria-label="Spil-status">
+  <div class="level-row">
+    <div class="level">
+      <span class="level-badge">{{ game().level }}</span>
+      <span>Niveau {{ game().level }}</span>
+    </div>
+    <span class="muted small">{{ game().xpIntoLevel }} / {{ game().xpForNextLevel }} XP</span>
+  </div>
+
+  <div
+    class="xp-bar"
+    role="progressbar"
+    aria-label="XP til næste niveau"
+    aria-valuemin="0"
+    [attr.aria-valuemax]="game().xpForNextLevel"
+    [attr.aria-valuenow]="game().xpIntoLevel"
+  >
+    <div class="xp-fill" [style.width.%]="xpPercent()"></div>
+  </div>
+
+  <dl class="stats">
+    <div>
+      <dt>Streak</dt>
+      <dd>
+        <span aria-hidden="true">🔥</span> {{ game().streak }}
+        {{ game().streak === 1 ? 'dag' : 'dage' }}
+      </dd>
+    </div>
+    <div>
+      <dt>Fryse-dage</dt>
+      <dd><span aria-hidden="true">❄️</span> {{ game().freezes }}</dd>
+    </div>
+    <div>
+      <dt>I dag</dt>
+      <dd>
+        <span aria-hidden="true">✅</span> {{ game().today.done }} af {{ game().today.planned }}
+      </dd>
+    </div>
+  </dl>
+</section>

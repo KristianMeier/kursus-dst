@@ -1,0 +1,60 @@
+<header class="page-header">
+  <div>
+    <a routerLink="/" class="back">← I dag</a>
+    <h1>Mine vaner</h1>
+    <p class="muted">{{ habits().length }} af højst {{ maxHabits }} vaner</p>
+  </div>
+  @if (editing() === null && habits().length < maxHabits) {
+    <button type="button" class="btn btn-primary" (click)="editing.set('new')">+ Ny vane</button>
+  }
+</header>
+
+@if (error()) {
+  <p class="error-message" role="alert">{{ error() }}</p>
+}
+
+@if (editing() !== null) {
+  <app-habit-form
+    [habit]="editedHabit()"
+    [busy]="busy()"
+    (saved)="save($event)"
+    (cancelled)="editing.set(null)"
+  />
+}
+
+@if (loaded() && habits().length === 0 && editing() === null) {
+  <div class="card empty">
+    <p>Du har ingen vaner endnu.</p>
+    <button type="button" class="btn btn-primary" (click)="editing.set('new')">
+      Opret din første vane
+    </button>
+  </div>
+}
+
+<ul class="habit-list">
+  @for (habit of habits(); track habit.id) {
+    <li class="card habit">
+      <span class="emoji" aria-hidden="true">{{ habit.emoji ?? '✔️' }}</span>
+      <div class="info">
+        <strong>{{ habit.name }}</strong>
+        <span class="muted small">{{ describeWeekdays(habit.weekdays) }}</span>
+      </div>
+      <button
+        type="button"
+        class="btn btn-ghost"
+        (click)="editing.set(habit)"
+        [attr.aria-label]="'Redigér ' + habit.name"
+      >
+        ✏️
+      </button>
+      <button
+        type="button"
+        class="btn btn-ghost"
+        (click)="remove(habit)"
+        [attr.aria-label]="'Slet ' + habit.name"
+      >
+        🗑️
+      </button>
+    </li>
+  }
+</ul>

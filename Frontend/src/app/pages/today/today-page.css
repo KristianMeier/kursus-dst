@@ -1,0 +1,155 @@
+.page-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.page-header h1 {
+  margin: 0;
+}
+
+.day-switch {
+  display: flex;
+  gap: 0.25rem;
+}
+
+.day-switch .btn {
+  font-weight: 600;
+  color: var(--color-muted);
+}
+
+.day-switch .btn.selected {
+  background: var(--color-accent-soft);
+  border-color: var(--color-accent);
+  color: var(--color-accent-dark);
+}
+
+.habit-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 0.6rem;
+}
+
+.habit {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  min-height: 64px;
+  padding: 0.6rem 1rem;
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-card);
+  box-shadow: var(--shadow);
+  font: inherit;
+  font-size: 1.05rem;
+  color: var(--color-text);
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    border-color 0.2s;
+}
+
+.habit:hover {
+  border-color: var(--color-accent);
+}
+
+.habit .emoji {
+  font-size: 1.6rem;
+}
+
+.habit .name {
+  flex: 1;
+  font-weight: 600;
+}
+
+.habit .check {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  border: 2px solid var(--color-grey);
+  font-weight: 700;
+  color: #fff;
+}
+
+.habit.done {
+  background: var(--color-accent-soft);
+  border-color: var(--color-accent);
+}
+
+.habit.done .name {
+  color: var(--color-accent-dark);
+}
+
+.habit.done .check {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  animation: pop 0.3s ease-out;
+}
+
+@keyframes pop {
+  0% {
+    transform: scale(0.5);
+  }
+  70% {
+    transform: scale(1.2);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.celebration {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background: var(--color-accent-soft);
+  border-color: var(--color-accent);
+  color: var(--color-accent-dark);
+  font-weight: 600;
+  animation: pop 0.4s ease-out;
+}
+
+.new-badge {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  animation: pop 0.4s ease-out;
+}
+
+.new-badge div {
+  flex: 1;
+}
+
+.new-badge p {
+  margin: 0;
+}
+
+.badge-emoji {
+  font-size: 2rem;
+}
+
+.empty {
+  text-align: center;
+  padding: 2rem 1rem;
+}
+
+.empty-emoji {
+  font-size: 2.5rem;
+  margin: 0;
+}
+
+.manage {
+  margin-top: 1.5rem;
+  text-align: center;
+}

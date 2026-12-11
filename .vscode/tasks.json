@@ -1,0 +1,49 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Start alt",
+      "dependsOn": ["Start backend", "Start frontend"],
+      "dependsOrder": "parallel",
+      "problemMatcher": []
+    },
+    {
+      "label": "Start backend",
+      "type": "shell",
+      "command": "npm start",
+      "windows": { "command": "npm.cmd start" },
+      "options": { "cwd": "${workspaceFolder}/Backend" },
+      "isBackground": true,
+      "presentation": { "panel": "dedicated", "group": "app" },
+      "problemMatcher": []
+    },
+    {
+      "label": "Start frontend",
+      "type": "shell",
+      "command": "npm start",
+      "windows": { "command": "npm.cmd start" },
+      "options": { "cwd": "${workspaceFolder}/Frontend" },
+      "isBackground": true,
+      "presentation": { "panel": "dedicated", "group": "app" },
+      "problemMatcher": []
+    },
+    {
+      "label": "Test backend",
+      "type": "shell",
+      "command": "npm test",
+      "windows": { "command": "npm.cmd test" },
+      "options": { "cwd": "${workspaceFolder}/Backend" },
+      "group": "test",
+      "problemMatcher": []
+    },
+    {
+      "label": "Test frontend",
+      "type": "shell",
+      "command": "npm test -- --watch=false",
+      "windows": { "command": "npm.cmd test -- --watch=false" },
+      "options": { "cwd": "${workspaceFolder}/Frontend" },
+      "group": "test",
+      "problemMatcher": []
+    }
+  ]
+}

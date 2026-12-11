@@ -1,0 +1,35 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Debug backend",
+      "type": "node",
+      "request": "launch",
+      "cwd": "${workspaceFolder}/Backend",
+      "program": "${workspaceFolder}/Backend/src/server.ts",
+      "skipFiles": ["<node_internals>/**"]
+    },
+    {
+      "name": "Debug backend-tests",
+      "type": "node",
+      "request": "launch",
+      "cwd": "${workspaceFolder}/Backend",
+      "runtimeArgs": ["--test", "src/**/*.test.ts"],
+      "skipFiles": ["<node_internals>/**"]
+    },
+    {
+      "name": "Debug frontend (Edge)",
+      "type": "msedge",
+      "request": "launch",
+      "url": "http://localhost:4200",
+      "webRoot": "${workspaceFolder}/Frontend"
+    },
+    {
+      "name": "Debug frontend (Chrome)",
+      "type": "chrome",
+      "request": "launch",
+      "url": "http://localhost:4200",
+      "webRoot": "${workspaceFolder}/Frontend"
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="da">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>/dst-grill-me – skill forklaret</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main>
+      <p class="eyebrow">Skill 2 af 5</p>
+      <h1><code>/dst-grill-me</code></h1>
+      <p class="lead">Et grundigt interview om planen, før der skrives kode. Copilot spørger, du beslutter.</p>
+
+      <ol class="flow" aria-label="Arbejdsgangen">
+        <li>/dst-start-task</li>
+        <li class="current" aria-current="step">/dst-grill-me</li>
+        <li>/dst-to-spec</li>
+        <li>/dst-to-tests</li>
+        <li>/dst-implement</li>
+      </ol>
+
+      <h2>Kort fortalt</h2>
+      <table class="facts">
+        <tr><th>Startes af</th><td><code>/dst-start-task</code>, lige efter rapporten – eller dig: <code>/dst-grill-me</code></td></tr>
+        <tr><th>Chat</th><td>A – samme chat som <code>/dst-start-task</code></td></tr>
+        <tr><th>Skal bruge</th><td>En opgave at planlægge, typisk den, du har indsat i <code>/dst-start-task</code></td></tr>
+        <tr><th>Efterlader</th><td>En fælles forståelse i chatten – ingen filer. <code>/dst-to-spec</code> gemmer den bagefter.</td></tr>
+      </table>
+
+      <h2>Sådan gør den</h2>
+      <ol>
+        <li><strong>Tegner et beslutningstræ:</strong> hver beslutning fører til nye beslutninger, der hænger på den.</li>
+        <li><strong>Spørger i runder.</strong> En runde er alle de spørgsmål, der kan besvares nu – ikke dem, der afhænger af et svar, du endnu ikke har givet.</li>
+        <li><strong>Nummererer hvert spørgsmål</strong> (Q1, Q2 …) og giver sit eget forslag til svar ➡️. Spørgsmålene er formuleret, så “ja” betyder, at du tager imod forslaget.</li>
+        <li><strong>Venter på dine svar</strong>, opdaterer træet og stiller næste runde.</li>
+        <li><strong>Finder selv fakta</strong> i koden og i opgaven. Dig spørger den kun om beslutninger.</li>
+        <li><strong>Opsummerer efter hver runde</strong>, hvad I er enige om, og hvordan løsningen tegner sig.</li>
+        <li><strong>Slutter, når der ikke er flere åbne spørgsmål.</strong> Den beder dig bekræfte planen, og så gemmes den med <code>/dst-to-spec</code>.</li>
+      </ol>
+
+      <div class="stop">
+        <strong>Den skriver ingen kode</strong>
+        <ul>
+          <li>Ingen filer ændres, så længe der er åbne spørgsmål.</li>
+          <li>Det første gode forslag er kun et forslag – ikke den aftalte plan.</li>
+          <li>Koden skrives først senere, i sin egen chat med <code>/dst-implement</code>.</li>
+        </ul>
+      </div>
+
+      <footer>
+        Kilde: <code>.agents/skills/dst-grill-me/SKILL.md</code> · Bygger på Matt Pococks <em>grill-me</em> og <em>grilling</em>
+      </footer>
+    </main>
+    <nav class="pager" aria-label="Skills">
+      <a href="dst-start-task.html">← /dst-start-task</a>
+      <a href="dst-to-spec.html">/dst-to-spec →</a>
+    </nav>
+  </body>
+</html>

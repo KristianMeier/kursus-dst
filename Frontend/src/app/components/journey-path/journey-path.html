@@ -1,0 +1,32 @@
+<svg
+  [attr.viewBox]="'0 0 ' + width + ' ' + height"
+  role="img"
+  [attr.aria-label]="'Rejsen: etape ' + stage() + ' af 66'"
+>
+  @for (segment of segments(); track $index) {
+    <path [attr.d]="segment.d" class="segment" [class.reached]="segment.reached" />
+  }
+
+  @for (dot of dots(); track dot.stage) {
+    @if (dot.milestone) {
+      <circle
+        [attr.cx]="dot.x"
+        [attr.cy]="dot.y"
+        r="9"
+        class="dot milestone"
+        [class.reached]="dot.reached"
+      />
+      <text [attr.x]="dot.x" [attr.y]="dot.y + 24" class="milestone-icon">{{ dot.milestone }}</text>
+    } @else {
+      <circle
+        [attr.cx]="dot.x"
+        [attr.cy]="dot.y"
+        r="5.5"
+        class="dot"
+        [class.reached]="dot.reached"
+      />
+    }
+  }
+
+  <text [attr.x]="fox().x" [attr.y]="fox().y - 12" class="fox">🦊</text>
+</svg>

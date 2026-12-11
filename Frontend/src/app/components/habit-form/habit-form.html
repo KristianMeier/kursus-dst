@@ -1,0 +1,74 @@
+<form class="card" (submit)="submit($event)">
+  <h2>{{ habit() ? 'Redigér vane' : 'Ny vane' }}</h2>
+
+  <div class="field">
+    <label for="habit-name">Navn</label>
+    <input
+      id="habit-name"
+      type="text"
+      [maxLength]="maxNameLength"
+      [value]="name()"
+      (input)="name.set(inputValue($event))"
+      placeholder="Fx Drik et glas vand"
+      autocomplete="off"
+      required
+    />
+    <p class="muted small counter">{{ name().length }} / {{ maxNameLength }}</p>
+  </div>
+
+  <fieldset class="field">
+    <legend>Emoji <span class="muted small">(valgfri)</span></legend>
+    <div class="emoji-grid">
+      @for (item of emojis; track item) {
+        <button
+          type="button"
+          class="emoji-button"
+          [class.selected]="emoji() === item"
+          [attr.aria-pressed]="emoji() === item"
+          (click)="toggleEmoji(item)"
+        >
+          {{ item }}
+        </button>
+      }
+    </div>
+  </fieldset>
+
+  <fieldset class="field">
+    <legend>Hvor tit?</legend>
+    <div class="frequency">
+      <label class="radio">
+        <input type="radio" name="frequency" [checked]="everyDay()" (change)="everyDay.set(true)" />
+        Hver dag
+      </label>
+      <label class="radio">
+        <input
+          type="radio"
+          name="frequency"
+          [checked]="!everyDay()"
+          (change)="everyDay.set(false)"
+        />
+        Bestemte ugedage
+      </label>
+    </div>
+    @if (!everyDay()) {
+      <div class="days">
+        @for (dayName of weekdayNames; track dayName; let i = $index) {
+          <button
+            type="button"
+            class="day-button"
+            [class.selected]="isDaySelected(i + 1)"
+            [attr.aria-pressed]="isDaySelected(i + 1)"
+            (click)="toggleDay(i + 1)"
+          >
+            {{ dayName }}
+          </button>
+        }
+      </div>
+    }
+  </fieldset>
+
+  <div class="button-row">
+    <button type="submit" class="btn btn-primary" [disabled]="!canSave() || busy()">Gem</button>
+    <button type="button" class="btn" (click)="cancelled.emit()">Annullér</button>
+  </div>
+</form>

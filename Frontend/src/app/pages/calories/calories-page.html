@@ -1,0 +1,116 @@
+<header class="page-header">
+  <button type="button" class="btn btn-ghost" aria-label="Forrige dag" (click)="changeDay(-1)">
+    ←
+  </button>
+  <div class="title">
+    <h1>Kalorier</h1>
+    <p class="muted">{{ heading() }}{{ date() === today ? ' · i dag' : '' }}</p>
+  </div>
+  <button type="button" class="btn btn-ghost" aria-label="Næste dag" (click)="changeDay(1)">
+    →
+  </button>
+</header>
+
+@if (error()) {
+  <p class="error-message" role="alert">{{ error() }}</p>
+}
+
+@if (day(); as day) {
+  <section class="card total" aria-label="Dagens total">
+    <p class="total-kcal">{{ formatNumber(day.totalKcal) }} <span>kcal</span></p>
+    @if (day.totalProteinG > 0) {
+      <p class="muted small">{{ formatNumber(day.totalProteinG) }} g protein</p>
+    }
+
+    @if (day.goal !== null && !editingGoal()) {
+      <div class="goal-bar" aria-hidden="true">
+        <div class="goal-fill" [style.width.%]="goalPercent()"></div>
+      </div>
+      <p class="small">
+        Mål: {{ formatNumber(day.goal) }} kcal · {{ goalStatus() }}
+        <button type="button" class="link-button" (click)="startGoalEdit()">Ret mål</button>
+      </p>
+    } @else if (!editingGoal()) {
+      <button type="button" class="link-button" (click)="startGoalEdit()">
+        Sæt et dagligt kaloriemål
+      </button>
+    }
+
+    @if (editingGoal()) {
+      <form class="goal-form" (submit)="saveGoal($event)">
+        <label for="goal" class="small"
+          >Dagligt mål (kcal) – lad feltet stå tomt for intet mål</label
+        >
+        <div class="goal-row">
+          <input
+            id="goal"
+            type="number"
+            min="500"
+            max="10000"
+            step="1"
+            [value]="goalText()"
+            (input)="goalText.set(inputValue($event))"
+          />
+          <button type="submit" class="btn btn-primary">Gem</button>
+          <button type="button" class="btn" (click)="editingGoal.set(false)">Annullér</button>
+        </div>
+      </form>
+    }
+  </section>
+
+  @for (meal of meals; track meal.id) {
+    <section class="card meal">
+      <div class="meal-header">
+        <h2>{{ meal.label }}</h2>
+        <span class="muted small">{{ formatNumber(mealTotal(meal.id)) }} kcal</span>
+      </div>
+
+      <ul class="entries">
+        @for (entry of entriesFor(meal.id); track entry.id) {
+          <li>
+            <span class="entry-name">{{ entry.name }}</span>
+            <span class="muted small">
+              {{ formatNumber(entry.kcal) }} kcal
+              @if (entry.proteinG !== null) {
+                · {{ formatNumber(entry.proteinG) }} g protein
+              }
+            </span>
+            <button
+              type="button"
+              class="btn btn-ghost"
+              [attr.aria-label]="'Ret ' + entry.name"
+              (click)="editing.set({ meal: meal.id, entry })"
+            >
+              ✏️
+            </button>
+            <button
+              type="button"
+              class="btn btn-ghost"
+              [attr.aria-label]="'Slet ' + entry.name"
+              (click)="remove(entry)"
+            >
+              🗑️
+            </button>
+          </li>
+        }
+      </ul>
+
+      @if (editing()?.meal === meal.id) {
+        <app-food-entry-form
+          [date]="date()"
+          [meal]="meal.id"
+          [entry]="editing()?.entry ?? null"
+          [busy]="busy()"
+          (saved)="save($event)"
+          (cancelled)="editing.set(null)"
+        />
+      } @else {
+        <button type="button" class="btn add" (click)="editing.set({ meal: meal.id, entry: null })">
+          + Tilføj
+        </button>
+      }
+    </section>
+  }
+}
+
+<p class="muted small disclaimer">Kalorietælleren er ikke medicinsk rådgivning.</p>

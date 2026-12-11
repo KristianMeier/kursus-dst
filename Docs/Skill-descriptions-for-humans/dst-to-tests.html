@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="da">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>/dst-to-tests – skill forklaret</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main>
+      <p class="eyebrow">Skill 4 af 5</p>
+      <h1><code>/dst-to-tests</code></h1>
+      <p class="lead">Skriver tests ud fra acceptkriterierne – før koden findes, og uden at kigge på, hvordan den er skrevet.</p>
+
+      <ol class="flow" aria-label="Arbejdsgangen">
+        <li>/dst-start-task</li>
+        <li>/dst-grill-me</li>
+        <li>/dst-to-spec</li>
+        <li class="current" aria-current="step">/dst-to-tests</li>
+        <li>/dst-implement</li>
+      </ol>
+
+      <h2>Kort fortalt</h2>
+      <table class="facts">
+        <tr><th>Startes af</th><td><code>/dst-implement</code>, som en subagent – eller dig i en ny chat: <code>/dst-to-tests .scratch/early-bird-badge/spec.md</code></td></tr>
+        <tr><th>Chat</th><td>B – <strong>sin egen kontekst</strong>: en subagent eller en ny chat. Skriver samme chat både tests og kode, bekræfter testene bare koden – også fejlene.</td></tr>
+        <tr><th>Skal bruge</th><td>Stien til specen – acceptkriterierne står i den</td></tr>
+        <tr><th>Efterlader</th><td>Testene og en liste over dem i <code>.scratch/&lt;slug&gt;/tests.md</code>. Testene fejler – det er meningen.</td></tr>
+      </table>
+
+      <h2>Sådan gør den</h2>
+      <ol>
+        <li><strong>Læser acceptkriterierne</strong> i specens afsnit <em>Task</em> og de dele af specen, der handler om adfærd og scope. Kriterierne vejer tungest.</li>
+        <li><strong>Lister scenarierne</strong> for hvert kriterium – det normale tilfælde, grænserne og fejlene. Eksempel: “5 afkrydsninger før kl. 9” giver: 4 er for lidt, 5 er nok, præcis 9.00 tæller ikke, og en fortrudt afkrydsning tæller ikke. I en ny chat viser den dig listen, før den skriver tests; som subagent kommer listen med i rapporten.</li>
+        <li><strong>Læser kun “ydersiden” af koden:</strong> typer, funktionssignaturer og eksisterende tests – aldrig selve funktionerne, der skal ændres.</li>
+        <li><strong>Vælger, hvor der testes:</strong> spilregler i <code>engine.test.ts</code>, API'et med <code>supertest</code>, det brugeren ser i sidens <code>*.spec.ts</code>.</li>
+        <li><strong>Laver tomme skaller</strong>, hvis koden ikke findes endnu – kun signaturen med <code>throw new Error('Not implemented')</code>.</li>
+        <li><strong>Skriver testene</strong> med en kommentar om, hvilket kriterium de dækker: <code>// AC1: …</code> – og <strong>retter eksisterende tests</strong>, som opgaven ændrer, fx en test, der forventer “alle 8 badges”.</li>
+        <li><strong>Kører dem</strong> og tjekker, at testene af det nye fejler af den rigtige grund – ikke på grund af en tastefejl. En test af det nye, der allerede består, tester ikke noget nyt. Undtagelsen er <em>værn</em> som “præcis 9.00 tæller ikke”: de må gerne bestå allerede.</li>
+        <li><strong>Gemmer listen over testfilerne</strong> i <code>tests.md</code> ved siden af specen – så ved <code>/dst-implement</code>, hvilke filer den ikke må røre – og viser en tabel: kriterium → tests (værn markeret), de tests, den har rettet, og det, den ikke kunne teste.</li>
+      </ol>
+
+      <div class="stop">
+        <strong>Den stopper og spørger, når …</strong>
+        <ul>
+          <li>specen ikke findes, eller acceptkriterierne mangler eller er for uklare til at teste</li>
+          <li>specen og acceptkriterierne siger noget forskelligt</li>
+        </ul>
+        <strong>Bagefter:</strong> <code>/dst-implement</code> må ikke ændre testene. Ser en test forkert ud, er det dig, der afgør, om testen eller forståelsen er forkert.
+      </div>
+
+      <footer>
+        Kilde: <code>.agents/skills/dst-to-tests/SKILL.md</code> · Github Copilot - Brug af skills - Del 1
+      </footer>
+    </main>
+    <nav class="pager" aria-label="Skills">
+      <a href="dst-to-spec.html">← /dst-to-spec</a>
+      <a href="dst-implement.html">/dst-implement →</a>
+    </nav>
+  </body>
+</html>
